@@ -141,6 +141,32 @@
         .cert-link:hover {
             text-decoration: underline;
         }
+
+        /* Dark project page */
+        .dk{background:#0b1020;color:#cbd5e1;padding:2rem;font-size:.9rem;line-height:1.6}
+        .dk-hero{padding:1.5rem;border:1px solid #1e293b;border-radius:12px;background:radial-gradient(1200px 300px at 0% 0%,#1e1b4b 0%,#0b1020 70%)}
+        .dk-hero h2{font-size:1.8rem;font-weight:700;color:#f8fafc;margin:.6rem 0 .25rem}
+        .dk-hero p{color:#94a3b8;max-width:46rem}
+        .dk-badge{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;border:1px solid #78350f;background:#1c1405;padding:.15rem .6rem;border-radius:999px}
+        .dk-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+        .dk-chips span{font-size:.72rem;color:#93c5fd;background:#0f1b3d;border:1px solid #1e3a8a;padding:.15rem .6rem;border-radius:999px}
+        .dk-h{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#60a5fa;margin:2rem 0 .75rem}
+        .dk-h2{font-size:1rem;font-weight:600;color:#f1f5f9;margin-bottom:.5rem}
+        .dk-card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:1.25rem}
+        .dk-card ul{list-style:disc;margin-left:1.1rem}.dk-card li{margin:.3rem 0}
+        .dk-card b{color:#e2e8f0}
+        .dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+        .dk-diagram{overflow-x:auto;text-align:center}
+        .dk-diagram .mermaid{background:transparent;color:#e2e8f0;margin:0;font-family:Inter,sans-serif;white-space:pre}
+        .dk-diagram .mermaid svg{display:block;margin:0 auto}
+        .dk code{background:#1e293b;color:#fbbf24;padding:.05rem .35rem;border-radius:4px;font-size:.8em}
+        .dk-code{background:#050814;border:1px solid #1e293b;border-radius:12px;padding:1rem 1.25rem;color:#a5b4fc;font-size:.78rem;overflow-x:auto;line-height:1.5}
+        .dk-table{width:100%;border-collapse:collapse;font-size:.82rem}
+        .dk-table th{text-align:left;color:#94a3b8;font-weight:600;padding:.7rem 1rem;background:#0b1224;border-bottom:1px solid #1e293b}
+        .dk-table td{padding:.7rem 1rem;border-top:1px solid #1e293b;vertical-align:top}
+        .sev{font-weight:600;font-size:.75rem;padding:.12rem .55rem;border-radius:999px;border:1px solid}
+        .sev.crit{color:#fca5a5;background:#450a0a;border-color:#7f1d1d}.sev.high{color:#fdba74;background:#431407;border-color:#7c2d12}
+        .sev.med{color:#fde047;background:#422006;border-color:#713f12}.sev.low{color:#86efac;background:#052e16;border-color:#14532d}
     </style>
 </head>
 <body>
@@ -149,13 +175,14 @@
         <!-- Header Section -->
         <header class="header-bg text-white p-8 text-center">
             <h1 class="text-5xl font-bold">HERREN KARSEMSAK</h1>
-            <p class="text-2xl mt-2 font-light">Automation Engineer</p>
+            <p class="text-2xl mt-2 font-light">Cloud Engineer | AWS, Terraform &amp; Linux</p>
         </header>
 
         <!-- Navigation -->
         <nav class="flex justify-center border-b border-gray-200">
             <button id="resume-tab" class="nav-tab active">Resume</button>
             <button id="certificates-tab" class="nav-tab">Certificates</button>
+            <button id="project-tab" class="nav-tab">Governance Audit Project</button>
         </nav>
 
         <!-- Page Content -->
@@ -188,11 +215,8 @@
                     <!-- About Me Section -->
                     <section class="mb-6">
                         <h2 class="section-title">About Me</h2>
-                        <p class="text-sm text-gray-700 leading-relaxed" style="text-indent: 1rem;">
-                              Proactive Engineer with 2+ years of experience in automation scripting, holding an AWS Cloud Practitioner certification. Leveraging a strong foundation in Python and Java, coupled with a proven history of complex problem-solving, to drive operational efficiency and implement robust cloud solutions.
-                        </p>
-                        <p class="text-sm text-gray-700 leading-relaxed mt-2" style="text-indent: 1rem;">
-                              Skilled in designing, implementing, and maintaining cloud infrastructure using Infrastructure as Code (IaC) principles, containerization, and CI/CD pipelines. Seeking to contribute expertise in optimizing cloud environments and fostering digital transformation.
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Cloud Engineer with about 11 months of hands-on experience building and operating AWS infrastructure (EC2, VPC, Security Groups, S3, CloudWatch) with Terraform and GitHub Actions CI/CD. Troubleshoots Linux and networking issues, applies least-privilege access, and sets up monitoring and alerting. Reviews every Terraform plan before apply, including when AI tools draft the code. Builds practical AI-agent automation for cloud and DevOps workflows with Claude, the Anthropic API, and Claude Code, with human-in-the-loop review. Azure Fundamentals certified. English-proficient for technical documentation (TOEIC 925/990).
                         </p>
                     </section>
 
@@ -200,21 +224,25 @@
                     <section class="mb-6">
                         <h2 class="section-title">Skills</h2>
                         <div class="text-sm text-gray-700">
-                            <p class="skill-category">Language Skills</p>
+                            <p class="skill-category">Cloud &amp; IaC</p>
+                            <p class="mt-1">AWS (EC2, VPC, Security Groups, NACLs, S3, CloudFront, Lambda, IAM, Route 53, CloudWatch, SSM, EventBridge, SNS); Terraform (S3 remote backend, state locking); Azure Fundamentals (certified)</p>
+                            <p class="skill-category">CI/CD &amp; Monitoring</p>
+                            <p class="mt-1">GitHub Actions (CI/CD pipelines, OIDC authentication, deployment automation); Git; CloudWatch alarms and SNS alerting</p>
+                            <p class="skill-category">Networking &amp; Security</p>
+                            <p class="mt-1">VPC route tables, NACLs, Security Groups (least privilege), IAM, SSM Session Manager, troubleshooting SSH and VPN connectivity</p>
+                            <p class="skill-category">Linux &amp; Scripting</p>
+                            <p class="mt-1">Ubuntu, Debian, Amazon Linux; Bash, Python (boto3), AWS CLI, SQL</p>
+                            <p class="skill-category">Containers</p>
+                            <p class="mt-1">Docker &amp; Kubernetes (fundamentals; TestDome skill test top 10%)</p>
+                            <p class="skill-category">Databases &amp; Cache</p>
+                            <p class="mt-1">DynamoDB, Amazon RDS (PostgreSQL/MySQL basics), ElastiCache (Valkey 8.0, Redis basics)</p>
+                            <p class="skill-category">AI &amp; Automation</p>
+                            <p class="mt-1">AI agents with Claude, Anthropic API, and Claude Code; custom Skills (SKILL.md), tool calling, Python and API integration; prompt and context engineering; token optimization (prompt caching, batching, model and effort selection); output validation, guardrails, human-in-the-loop review</p>
+                            <p class="skill-category">Languages</p>
                             <ul class="list-disc pl-5 mt-1 space-y-1">
                                 <li>Thai (Native)</li>
                                 <li>English: TOEIC 925/990</li>
-                                <li>Japanese: JLPT N4</li>
-                            </ul>
-
-                            <p class="skill-category">Technical Skills</p>
-                            <p class="mt-1"><strong>Skill:</strong> Python, Java, Shell Scripting, C, System Configuration, Infrastructure as Code (IaC), CI/CD, Problem Solving, Technical Instruction, Collaborative Teamwork, PLC Programming (Siemens, Mitsubishi, Zelio), Ladder Logic, Automation</p>
-                            <p class="mt-2"><strong>Technologies:</strong> AWS (EC2, S3, ECS/Fargate), Docker, Kubernetes, GitLab (CI/CD), Linux/Unix, Node-Red, SQL, Jetson-Nano, AutoCAD, SolidWorks</p>
-                            
-                            <p class="skill-category">Other</p>
-                             <ul class="list-disc pl-5 mt-1 space-y-1">
-                                <li>Car Driving License</li>
-                                <li>Military Exemption</li>
+                                <li>Japanese (Basic)</li>
                             </ul>
                         </div>
                     </section>
@@ -223,18 +251,9 @@
                     <section>
                         <h2 class="section-title">Education</h2>
                         <div class="text-sm">
-                            <div class="mb-4">
-                                <p class="font-semibold text-gray-800">Panyapiwat Institute of Management (PIM)</p>
-                                <p class="text-gray-600">(100% scholarship)</p>
-                                <p class="text-gray-600">Bachelor of Engineering</p>
-                                <p class="text-gray-600">Robotics and Automation Engineering</p>
-                                <p class="text-gray-600">GPAX: 3.14</p>
-                            </div>
-                            <div>
-                                <p class="font-semibold text-gray-800">RATWINIT BANGKAEO SCHOOL</p>
-                                <p class="text-gray-600">Science Mathematic Intensive Program</p>
-                                <p class="text-gray-600">GPA: 3.70</p>
-                            </div>
+                            <p class="font-semibold text-gray-800">Panyapiwat Institute of Management (PIM)</p>
+                            <p class="text-gray-600">B.Eng. in Robotics and Automation Engineering</p>
+                            <p class="text-gray-600">Full scholarship &bull; GPAX 3.14</p>
                         </div>
                     </section>
                 </div>
@@ -246,22 +265,24 @@
                         <h2 class="section-title">Work Experience</h2>
                         <div class="space-y-6">
                             <div>
-                                <p class="job-title">Automation Engineer (Management Association)</p>
-                                <p class="job-company">Delta Electronics PCL. (Samut prakan, Thailand)</p>
-                                <p class="job-date">July 2025 - Present (4 months)</p>
+                                <p class="job-title">Cloud Engineer</p>
+                                <p class="job-company">Onelink Technology Co., Ltd. (Bangkok, Thailand)</p>
+                                <p class="job-date">Jan 2026 - Present</p>
                                 <ul class="job-description">
-                                    <li>Optimized production line efficiency and productivity as an Automation Engineer.</li>
-                                    <li>Performed critical machine maintenance within production lines, ensuring operational continuity and reducing downtime.</li>
+                                    <li><strong>Terraform &amp; AWS provisioning:</strong> Provision EC2, VPC subnets, route tables, and Security Groups with Terraform across multiple environments. Review every Terraform plan before apply and check Security Group inbound rules for least privilege. Use AI assistants to draft HCL, then review and test manually.</li>
+                                    <li><strong>CI/CD &amp; drift detection:</strong> Built Terraform drift-detection, reconcile, and rollback workflows on GitHub Actions using OIDC authentication (no stored AWS keys) and an S3 remote backend with state locking. Detected drift opens a ClickUp task automatically, and rollback aborts if it would destroy more than 5 resources.</li>
+                                    <li><strong>Cost optimization:</strong> Proposed AWS cost reductions of about $2,650/month (about $31,800/year) by auditing spend and removing idle and orphaned resources (stopped EC2, unattached EBS) with AWS CLI, Python (boto3), and Bash.</li>
+                                    <li><strong>Linux &amp; networking troubleshooting:</strong> Configure Linux EC2 instances via CLI. Diagnosed SSH timeouts, VPN routing, and connectivity issues by checking VPC route tables, NACLs, and Security Groups.</li>
+                                    <li><strong>Monitoring &amp; alerting:</strong> Set up CloudWatch alarms for EC2 health, CPU, and disk usage so the team is alerted before capacity limits are reached.</li>
+                                    <li><strong>Secure access:</strong> Use SSM Session Manager to inspect logs and run maintenance without opening inbound SSH (port 22), following least-privilege IAM and Security Group practices.</li>
                                 </ul>
                             </div>
                             <div>
-                                <p class="job-title">Automation Engineer & Technical Instructor</p>
-                                <p class="job-company">Prima Automation Technology Co., Ltd (Rayong, Thailand)</p>
-                                <p class="job-date">January 2024 - July 2025 (1 year 6 months)</p>
+                                <p class="job-title">Automation Engineer</p>
+                                <p class="job-company">Delta Electronics (Thailand) PCL. (Samut Prakan, Thailand)</p>
+                                <p class="job-date">Jul 2025 - Oct 2025</p>
                                 <ul class="job-description">
-                                    <li>Developed an interactive PLC Training Kit to facilitate hands-on learning for students.</li>
-                                    <li>Instructed students on PLC programming methodologies and best practices for industrial automation.</li>
-                                    <li>Provided practical technical training in PLC hardware wiring, ensuring comprehensive skill development.</li>
+                                    <li>Maintained automated production machinery and diagnosed control-system faults to reduce line stoppages.</li>
                                 </ul>
                             </div>
                         </div>
@@ -269,55 +290,48 @@
 
                     <!-- Internship Section -->
                     <section class="mb-6">
-                        <h2 class="section-title">Internship</h2>
-                        <div class="space-y-6">
-                            <div>
-                                <p class="job-title">Project Specialist (Internship)</p>
-                                <p class="job-company">Technology Instrument Co., Ltd (Chonburi, Thailand)</p>
-                                <p class="job-date">June 2023 - November 2023 (6 months)</p>
-                                <ul class="job-description">
-                                    <li>Programmed and configured PLC systems for client projects, contributing to automation solutions.</li>
-                                    <li>Executed on-site PLC installation and commissioning at client locations, ensuring system integration and functionality.</li>
-                                    <li>Developed an internal online course web application using Java, SQL, Servlet API, JSP, Bootstrap, and CSS to enhance training material accessibility.</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <p class="job-title">Abroad Internship</p>
-                                <p class="job-company">Taiyo Co., Ltd (Kitakyushu, Japan)</p>
-                                <p class="job-date">Nov 2022 - Feb 2023 (4 months)</p>
-                                <ul class="job-description">
-                                    <li>Programmed and debugged PLC control systems for automation machinery.</li>
-                                    <li>Designed machine parts using CAD software, contributing to automation assembly.</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <p class="job-title">Machine Vision Lab Research Assistance (Internship)</p>
-                                <p class="job-company">NECTEC NSTDA (Pathum Thani, Thailand)</p>
-                                <p class="job-date">Nov 2020 - April 2021 (6 months)</p>
-                                <ul class="job-description">
-                                    <li>Developed a dashboard web application for monitoring and controlling an automatic plant monitoring robot using Node-Red flow-based programming on a Linux OS with a Jetson-Nano board.</li>
-                                </ul>
-                            </div>
-                        </div>
+                        <h2 class="section-title">Internships</h2>
+                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                            <li><strong>Technology Instrument Co., Ltd.</strong> &mdash; built a Java/SQL automation tool</li>
+                            <li><strong>Taiyo Co., Ltd., Japan</strong> &mdash; machine control debugging</li>
+                            <li><strong>NECTEC NSTDA</strong> &mdash; Linux-based IoT monitoring on Jetson Nano</li>
+                        </ul>
                     </section>
 
-                    <!-- Achievements Section -->
+                    <!-- Certifications Section -->
                     <section class="mb-6">
-                        <h2 class="section-title">Achievements</h2>
+                        <h2 class="section-title">Certifications &amp; Learning</h2>
                         <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
-                            <li>AWS certified cloud practitioner Certificate (2024)</li>
-                            <li>Win Silver Medal Award @i-new gen award 2021-2022</li>
-                            <li>Thai MOOC Microsoft PowerApps Certificate (2023)</li>
+                            <li>AWS Certified Cloud Practitioner (2024)</li>
+                            <li>Microsoft Certified: Azure Fundamentals (2025)</li>
+                            <li>KBTG Cyber Security Classnest (2025)</li>
+                            <li>HackerRank SQL (Advanced) (2025)</li>
+                            <li>TestDome Docker &amp; Kubernetes skill tests, top 10% (2025)</li>
+                            <li>CS50 (2026)</li>
+                            <li>Claude Code 101 (2026)</li>
+                            <li>In progress: AWS Solutions Architect Associate, Cantrill course (2026)</li>
                         </ul>
                     </section>
 
                     <!-- Projects Section -->
                     <section>
-                        <h2 class="section-title">Project</h2>
-                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
-                            <li>Static Website Hosting with CI/CD via GitHub</li>
-                            <li>Containerized Web App Deployment with ECS/Fargate</li>
-                        </ul>
+                        <h2 class="section-title">Hands-on Cloud Projects</h2>
+                        <div class="space-y-4 text-sm text-gray-700">
+                            <div>
+                                <p class="job-title">Cloud Resume Challenge (S3, CloudFront)</p>
+                                <p><a href="{{CF_URL}}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{{CF_URL}}</a></p>
+                                <ul class="job-description">
+                                    <li>Hosted this resume on a private S3 bucket behind CloudFront over HTTPS using Origin Access Control. Infrastructure is defined in Terraform.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">AWS Governance Audit (Security + Cost)</p>
+                                <p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
+                                <ul class="job-description">
+                                    <li>Designing a read-only AWS audit with security and cost lanes: IAM, exposure (Access Analyzer, S3, Security Groups) and idle-resource checks, run through a per-account read-only role with temporary credentials.</li>
+                                </ul>
+                            </div>
+                        </div>
                     </section>
                 </div>
             </div>
@@ -365,7 +379,149 @@
                         </div>
                     </div>
                     
+
+                    <!-- Certificate: CS50 -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#a41034"><span style="font-size:3rem;font-weight:800;color:#fff;letter-spacing:.05em">CS50</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">CS50</h3>
+                            <p class="cert-issuer">Harvard &middot; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate: Claude Code 101 -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#d97757"><span style="font-size:2.2rem;font-weight:800;color:#fff">Claude Code 101</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">Claude Code 101</h3>
+                            <p class="cert-issuer">Anthropic &middot; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Learning: AWS Solutions Architect (in progress) -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#232f3e"><span style="font-size:1.6rem;font-weight:700;color:#ff9900;text-align:center;line-height:1.3">AWS Solutions Architect<br>Associate</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">AWS Solutions Architect Associate</h3>
+                            <p class="cert-issuer">In progress (2026) &middot; Cantrill course</p>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- Project Page: AWS Governance Audit (Security + Cost), dark -->
+            <div id="project-page" class="dk hidden">
+                <div class="dk-hero">
+                    <h2>AWS Governance Audit: Security + Cost</h2>
+                    <p>One read-only pipeline with two audit lanes. It scans only inside AWS, never modifies or deletes a resource, and needs no Git repository at run time.</p>
+                    <div class="dk-chips"><span>IAM</span><span>Access Analyzer</span><span>S3</span><span>Security Groups</span><span>KMS</span><span>CloudTrail</span><span>Cost Explorer</span><span>Multi-account</span><span>Multi-region</span></div>
+                </div>
+
+                <h3 class="dk-h">Workflow</h3>
+                <div class="dk-card dk-diagram">
+                    <pre id="audit-diagram" class="mermaid">
+flowchart TB
+  A(["Auditor<br/>read-only session"]):::start --> B["AWS STS<br/>AssumeRole read-only audit role<br/>one role per account"]:::sec
+  B --> C{{"Loop<br/>accounts x regions"}}:::loop
+  subgraph SECL["Security lane"]
+    direction TB
+    S1["<b>IAM</b><br/>users, keys, MFA<br/>policies, root activity"]:::check
+    S2["<b>Exposure</b><br/>Access Analyzer, S3 public<br/>Security Groups, KMS"]:::check
+    S3["<b>Logging</b><br/>CloudTrail on<br/>log validation"]:::check
+  end
+  subgraph COSTL["Cost lane"]
+    direction TB
+    K1["<b>Idle and orphaned</b><br/>stopped EC2, unattached EBS<br/>idle Elastic IPs"]:::cost
+    K2["<b>Storage</b><br/>S3 without lifecycle<br/>old snapshots"]:::cost
+    K3["<b>Spend trend</b><br/>Cost Explorer<br/>month over month"]:::cost
+  end
+  C --> S1
+  C --> K1
+  S1 ~~~ S2
+  S2 ~~~ S3
+  K1 ~~~ K2
+  K2 ~~~ K3
+  S3 --> E["Normalize<br/>pillar, account, region, resource<br/>check, severity or $/month, evidence"]:::proc
+  K3 --> E
+  E --> F1["Security ranking<br/>Critical, High, Medium, Low"]:::crit
+  E --> F2["Cost ranking<br/>highest $/month first"]:::low
+  F1 & F2 --> H[/"One report<br/>Security section + Cost section<br/>JSON + Markdown"/]:::out
+  H --> I(["Human review and ticket<br/>the audit never changes resources"]):::start
+  style SECL fill:#0b1224,stroke:#3b82f6,color:#93c5fd
+  style COSTL fill:#04140f,stroke:#10b981,color:#6ee7b7
+  classDef start fill:#1e1b4b,stroke:#818cf8,color:#e0e7ff,stroke-width:2px
+  classDef sec fill:#0c4a6e,stroke:#38bdf8,color:#e0f2fe,stroke-width:2px
+  classDef loop fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  classDef check fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:2px
+  classDef cost fill:#022c22,stroke:#34d399,color:#d1fae5,stroke-width:2px
+  classDef proc fill:#312e81,stroke:#a78bfa,color:#ede9fe,stroke-width:2px
+  classDef crit fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:2px
+  classDef low fill:#052e16,stroke:#4ade80,color:#dcfce7,stroke-width:2px
+  classDef out fill:#1e293b,stroke:#94a3b8,color:#f1f5f9,stroke-width:2px
+                    </pre>
+                </div>
+
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Security lane</h3>
+                        <ul>
+                            <li><b>IAM:</b> users, roles, policies, root activity, key age and last use, over-permissive policies, missing MFA.</li>
+                            <li><b>Exposure:</b> Access Analyzer, S3 Block Public Access, Security Groups open to <code>0.0.0.0/0</code>, KMS key policies.</li>
+                            <li><b>Logging:</b> CloudTrail enabled with log file validation.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Cost lane</h3>
+                        <ul>
+                            <li><b>Idle and orphaned:</b> stopped instances, unattached EBS volumes, idle Elastic IPs.</li>
+                            <li><b>Storage:</b> buckets with no lifecycle rules, old snapshots.</li>
+                            <li><b>Trend:</b> Cost Explorer month over month by service and region.</li>
+                            <li><b>Output:</b> estimated $/month per finding, recommendation only.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Design points</h3>
+                        <ul>
+                            <li><b>Least privilege:</b> the role can only read, so a write attempt fails by design.</li>
+                            <li><b>No long-lived keys:</b> temporary STS credentials per account.</li>
+                            <li><b>No secrets in output:</b> IDs and evidence only, never key values.</li>
+                            <li><b>Noise control:</b> accepted findings become exceptions with an owner and expiry.</li>
+                            <li><b>Limit:</b> point-in-time scan, not continuous monitoring.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Folder structure</h3>
+<pre class="dk-code">aws-governance-audit/
+├── README.md                 # purpose, scope, how to run
+├── docs/                     # architecture diagram, threat model, decisions
+├── roles/                    # read-only audit role (Terraform)
+├── checks/
+│   ├── security/
+│   │   ├── iam.py            # users, keys, MFA, policies, root activity
+│   │   ├── exposure.py       # S3 public, Security Groups, Access Analyzer
+│   │   └── logging.py        # CloudTrail, KMS
+│   └── cost/
+│       ├── idle.py           # stopped EC2, unattached EBS, idle EIPs
+│       ├── storage.py        # S3 lifecycle, snapshots
+│       └── trend.py          # Cost Explorer month over month
+├── runner/scan.py            # loops accounts x regions, assumes role
+├── report/summarize.py       # one report, two sections + template.md
+└── samples/                  # sanitized example output</pre>
+
+                <h3 class="dk-h">Report format</h3>
+                <div class="dk-card" style="padding:0;overflow-x:auto">
+                <table class="dk-table">
+                    <thead><tr><th>Pillar</th><th>Level</th><th>Example finding</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Security</td><td><span class="sev crit">Critical</span></td><td>Root access key exists; S3 bucket public; SSH open to the internet</td><td>Fix immediately</td></tr>
+                        <tr><td>Security</td><td><span class="sev high">High</span></td><td>IAM user without MFA; policy with <code>*:*</code>; CloudTrail off</td><td>Fix this week</td></tr>
+                        <tr><td>Security</td><td><span class="sev med">Medium</span></td><td>Access key older than 90 days; unused role</td><td>Plan a fix</td></tr>
+                        <tr><td>Cost</td><td><span class="sev low">$ / month</span></td><td>Unattached EBS volume; idle Elastic IP; bucket without lifecycle rule</td><td>Review, then remove</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p style="margin-top:.75rem;font-size:.75rem;color:#64748b">Each report opens with counts per severity and total estimated $/month, then the findings, then the top 5 actions.</p>
             </div>
         </main>
     </div>
@@ -381,9 +537,10 @@
     <script>
         // *** IMPORTANT ***
         // PASTE YOUR NEW LAMBDA URL (from Terraform output) HERE
-        const functionUrl = "https://syxsbgvvfhjli6navxhyqloddm0cnivx.lambda-url.ap-southeast-2.on.aws/";
+        const functionUrl = "{{COUNTER_URL}}";
       
         async function fetchViewCount() {
+          if (!functionUrl || functionUrl.startsWith("{{")) { document.querySelector("footer").style.display = "none"; return; }
           try {
             // 1. Call the API
             const response = await fetch(functionUrl);
@@ -403,37 +560,46 @@
         fetchViewCount();
     </script>
 
+    <!-- Mermaid (dark theme), rendered when the project tab is first opened -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: false, theme: 'base', securityLevel: 'loose',
+            flowchart: { curve: 'basis', htmlLabels: true, padding: 14, nodeSpacing: 36, rankSpacing: 46 },
+            themeVariables: { darkMode: true, background: '#0f172a', fontFamily: 'Inter, sans-serif', fontSize: '14px',
+                primaryColor: '#16213e', primaryTextColor: '#e2e8f0', primaryBorderColor: '#3b82f6',
+                lineColor: '#64748b', clusterBkg: '#0b1224', clusterBorder: '#334155', edgeLabelBackground: '#0f172a' }
+        });
+        let done = false;
+        window.renderAuditDiagram = async () => {
+            if (done) return; done = true;
+            try { await mermaid.run({ nodes: [document.getElementById('audit-diagram')] }); }
+            catch (e) { done = false; console.error('Mermaid render failed', e); }
+        };
+    </script>
+
     <!-- Page Navigation Script -->
     <script>
         // Get references to the tabs and pages
-        const resumeTab = document.getElementById('resume-tab');
-        const certificatesTab = document.getElementById('certificates-tab');
-        const resumePage = document.getElementById('resume-page');
-        const certificatesPage = document.getElementById('certificates-page');
+        const tabs = {
+            'resume-tab': 'resume-page',
+            'certificates-tab': 'certificates-page',
+            'project-tab': 'project-page'
+        };
 
-        function showResumePage() {
-            // Hide certificates, show resume
-            resumePage.classList.remove('hidden');
-            certificatesPage.classList.add('hidden');
-            
-            // Set active tab style
-            resumeTab.classList.add('active');
-            certificatesTab.classList.remove('active');
-        }
-
-        function showCertificatesPage() {
-            // Hide resume, show certificates
-            resumePage.classList.add('hidden');
-            certificatesPage.classList.remove('hidden');
-
-            // Set active tab style
-            resumeTab.classList.remove('active');
-            certificatesTab.classList.add('active');
+        function showPage(activeTabId) {
+            for (const [tabId, pageId] of Object.entries(tabs)) {
+                const on = tabId === activeTabId;
+                document.getElementById(pageId).classList.toggle('hidden', !on);
+                document.getElementById(tabId).classList.toggle('active', on);
+            }
+            if (activeTabId === 'project-tab' && window.renderAuditDiagram) window.renderAuditDiagram();
         }
 
         // Add click event listeners
-        resumeTab.addEventListener('click', showResumePage);
-        certificatesTab.addEventListener('click', showCertificatesPage);
+        for (const tabId of Object.keys(tabs)) {
+            document.getElementById(tabId).addEventListener('click', () => showPage(tabId));
+        }
     </script>
 </body>
 </html>
