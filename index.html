@@ -183,6 +183,7 @@
             <button id="resume-tab" class="nav-tab active">Resume</button>
             <button id="certificates-tab" class="nav-tab">Certificates</button>
             <button id="project-tab" class="nav-tab">Governance Audit Project</button>
+            <button id="runner-tab" class="nav-tab">CloudOps Runner</button>
         </nav>
 
         <!-- Page Content -->
@@ -329,6 +330,13 @@
                                 <p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
                                 <ul class="job-description">
                                     <li>Designing a read-only AWS audit with security and cost lanes: IAM, exposure (Access Analyzer, S3, Security Groups) and idle-resource checks, run through a per-account read-only role with temporary credentials.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">CloudOps Runner (WPF, .NET 8, PowerShell)</p>
+                                <p><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/CloudOpsRunner</a></p>
+                                <ul class="job-description">
+                                    <li>Built a Windows app that runs PowerShell AWS scripts from forms defined in plugin.json, with a credential check and a typed RUN gate before any real action.</li>
                                 </ul>
                             </div>
                         </div>
@@ -531,6 +539,59 @@ flowchart TB
                 </div>
                 <p style="margin-top:.75rem;font-size:.75rem;color:#64748b">Each report opens with counts per severity and total estimated $/month, then the findings, then the top 5 actions.</p>
             </div>
+
+            <!-- Project Page: CloudOps Runner (WPF PowerShell plugin runner), dark -->
+            <div id="runner-page" class="dk hidden">
+                <div class="dk-hero">
+                    <h2>CloudOps Runner</h2>
+                    <p>A Windows desktop app that turns PowerShell scripts into point-and-click AWS operations tools. Each script gets a form from a <code>plugin.json</code> manifest. The app runs it, streams the output, and answers its prompts, so teammates can run audits and checks without typing long command lines.</p>
+                    <div class="dk-chips"><span>WPF</span><span>.NET 8</span><span>C#</span><span>PowerShell</span><span>AWS CLI</span><span>SSM</span><span>Cost Explorer</span><span>plugin.json</span></div>
+                    <p style="margin-top:1rem"><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:underline">github.com/PainWorry/CloudOpsRunner</a></p>
+                </div>
+
+                <h3 class="dk-h">Screenshot</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/CloudOpsRunner/main/docs/screenshot.png" alt="CloudOps Runner running the EC2 Disk Check in Inline mode, dark theme" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">EC2 Disk Check in Inline mode: the script explains what it will do, shows the AWS account and the MODE, then waits for an answer. Account ID and ARN are placeholders.</p>
+                </div>
+
+                <h3 class="dk-h">What it does</h3>
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <p class="dk-h2">Plugin manifests</p>
+                        <ul>
+                            <li>One <code>plugin.json</code> per script: text, dropdown and checkbox fields.</li>
+                            <li>Blank fields are not passed, so the script's own defaults and prompts still work.</li>
+                            <li>The big <b>+</b> button adds any <code>.ps1</code> as a new plugin.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Two run modes</p>
+                        <ul>
+                            <li><b>Inline:</b> output streams into the app; answers go to <code>Read-Host</code> prompts.</li>
+                            <li><b>Console:</b> the script runs in its own PowerShell window and reports its real exit code.</li>
+                            <li><b>Stop</b> kills the script and its whole process tree.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Safety gate</p>
+                        <ul>
+                            <li>Checks the AWS CLI and credentials before anything runs.</li>
+                            <li>Shows the account, the target and the MODE: <b>DRY</b>, <b>READ-ONLY</b> or <b>REAL</b>.</li>
+                            <li>A real run (email, CodeBuild job) needs <code>RUN</code> typed; Enter alone cancels.</li>
+                            <li>Input stays locked until the script prints, so no answer goes in early.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Built-in AWS scripts</p>
+                        <ul>
+                            <li>Change, cost and security audits (manual triggers for Lambda and CodeBuild).</li>
+                            <li>EC2 + EBS cost check from Cost Explorer.</li>
+                            <li>EC2 disk check (<code>df -h</code>, <code>lsblk</code>) through SSM Run Command.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -592,7 +653,8 @@ flowchart TB
         const tabs = {
             'resume-tab': 'resume-page',
             'certificates-tab': 'certificates-page',
-            'project-tab': 'project-page'
+            'project-tab': 'project-page',
+            'runner-tab': 'runner-page'
         };
 
         function showPage(activeTabId) {
