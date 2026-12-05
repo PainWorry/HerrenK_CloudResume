@@ -1,30 +1,82 @@
 # Cloud Resume
 
-Static resume site on AWS, defined in Terraform and deployed with GitHub Actions.
+My resume as a static site on AWS. Terraform defines all of the infrastructure, and GitHub Actions deploys the page.
+
+**Live:** https://d2x6e73do633c3.cloudfront.net
+
+## Pages
+
+| Tab | Content |
+|-----|---------|
+| Resume | Experience, skills, projects, visitor counter, emoji reactions |
+| Certificates | Cloud certificates |
+| Governance Audit Project | Read-only AWS security and cost audit pipeline |
+| FleetPulse | GPS telemetry DevOps project: live map, Grafana dashboard, Telegram alerts |
+| CloudOps Runner | Windows app that turns PowerShell scripts into AWS ops tools ([repo](https://github.com/PainWorry/CloudOpsRunner)) |
+
+## Architecture
 
 ```text
-Browser -> CloudFront (HTTPS) -> private S3 bucket   (Origin Access Control)
-Browser -> Lambda function URL -> DynamoDB            (visitor counter, CORS limited to the site)
-GitHub Actions -> OIDC -> IAM role -> S3 + CloudFront invalidation
+Browser -> CloudFront (HTTPS) -> private S3 bucket          (Origin Access Control)
+Browser -> Lambda URL "counter"   -> DynamoDB "views"        (view counter)
+Browser -> Lambda URL "reactions" -> DynamoDB "reactions"    (1 reaction per IP)
+GitHub Actions -> OIDC -> IAM role -> S3 upload + CloudFront invalidation
+Terraform state -> S3 (versioned, encrypted, native lock)
 ```
 
-## Design choices
+## Security choices
 
-- **Private bucket.** Only CloudFront can read it (Origin Access Control). No public access.
-- **No stored AWS keys.** GitHub Actions assumes an IAM role through OIDC. The role trusts only
-  the `main` branch of this repository and can only upload the page and invalidate the cache.
-- **Least-privilege Lambda.** Its role can update one item in one table.
-- **CORS limited** to the CloudFront domain instead of `*`.
-- **Page is rendered at deploy time.** `index.html` holds `{{CF_URL}}` and `{{COUNTER_URL}}`
-  placeholders; the workflow fills them from repository variables.
+- **Private bucket.** Only CloudFront can read it. All public access is blocked.
+- **No stored AWS keys.** GitHub Actions assumes an IAM role through OIDC. The role trusts
+  only the `main` branch of this repository. It can only upload the page and invalidate the cache.
+- **Least-privilege Lambdas.** The counter can update one item in one table. The reactions function
+  can get, put, update and delete items in its own table only, with no scan or query.
+- **CORS** allows only the CloudFront domain, not `*`.
+- **Errors** are logged in CloudWatch. Visitors get a generic message.
+
+## Emoji reactions
+
+- There are six reactions: 👍 ❤️ 😆 😮 😢 😡. Each IP can hold one reaction at a time.
+- Click a reaction to add it. Click another one to switch. Click the same one again to remove it.
+- The table stores only a salted SHA-256 hash of the IP. It never stores the raw IP.
+- One DynamoDB transaction writes the vote and the counts together. Its conditions keep
+  one vote per IP, even when one IP sends many clicks at the same time.
+- There are no free-text comments, so there is nothing to moderate and no stored XSS.
 
 ## Layout
 
-- `index.html` is the site.
-- `infra/` holds the Terraform (S3, CloudFront, DynamoDB, Lambda, IAM, OIDC) and `infra/lambda/func.py`.
-- `.github/workflows/deploy.yml` deploys the page. `terraform-validate.yml` checks the Terraform.
+```text
+index.html                           the whole site (Tailwind CDN, tabs switched by JS)
+assets/fleetpulse/                   FleetPulse screenshots
+infra/main.tf                        S3, CloudFront, DynamoDB, Lambda, IAM, OIDC, S3 backend
+infra/lambda/func.py                 view counter
+infra/lambda/reactions.py            emoji reactions
+.github/workflows/deploy.yml         renders and uploads index.html
+.github/workflows/terraform-validate.yml   fmt + validate on every push
+```
+
+## Deploy
+
+The page is rendered at deploy time. `index.html` holds the placeholders `{{CF_URL}}`,
+`{{COUNTER_URL}}` and `{{REACT_URL}}`. The workflow fills them from repository variables.
+It fails if any placeholder is left.
+
+Repository variables: `AWS_ROLE_ARN`, `BUCKET`, `DISTRIBUTION_ID`, `CF_URL`, `COUNTER_URL`, `REACT_URL`.
+
+## Run Terraform
+
+The state is in a private S3 bucket. The bucket name contains the account ID, so it is
+given at init time and is not stored in this repository.
+
+```powershell
+cd infra
+terraform init -backend-config="bucket=<state-bucket>"
+terraform plan
+terraform apply
+```
 
 ## Known limits
 
-- Terraform state is local, not in a remote backend.
-- The counter URL is public. It cannot read or change anything except add one to the count.
+- The Lambda URLs are public. Visitors behind one shared IP (an office or mobile NAT) share one reaction.
+- The account's Lambda concurrency quota is 10, so reserved concurrency cannot be set as a cost cap.
+- AWS provider v5 cannot set the `InvokedViaFunctionUrl` permission, so a `local-exec` step runs the AWS CLI for it.
