@@ -351,6 +351,14 @@
                         </div>
                     </section>
                 </div>
+
+                <!-- Reactions: one per IP, hidden until REACT_URL is set -->
+                <section id="reactions" class="md:col-span-3 hidden">
+                    <div class="border-t border-gray-200 pt-6 text-center">
+                        <p class="text-sm text-gray-500 mb-3" id="react-msg">Did you like this resume? Leave a reaction.</p>
+                        <div class="flex flex-wrap justify-center gap-2" id="react-bar"></div>
+                    </div>
+                </section>
             </div>
 
             <!-- Certificates Page -->
@@ -718,6 +726,52 @@ flowchart TB
       
         // Run view count fetch
         fetchViewCount();
+    </script>
+
+    <!-- Reactions Script: 1 IP = 1 reaction, enforced by the Lambda -->
+    <script>
+        const reactUrl = "{{REACT_URL}}";
+        const REACTIONS = [["like","👍"],["love","❤️"],["haha","😆"],["wow","😮"],["sad","😢"],["angry","😡"]];
+
+        function renderReactions(state) {
+            const bar = document.getElementById("react-bar");
+            bar.replaceChildren();
+            for (const [key, emoji] of REACTIONS) {
+                const btn = document.createElement("button");
+                const picked = state.mine === key;
+                btn.className = "px-3 py-1 rounded-full border text-lg transition " +
+                    (picked ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:bg-gray-50") +
+                    (state.mine ? " cursor-default" : "");
+                btn.disabled = Boolean(state.mine);
+                btn.title = key;
+                const n = document.createElement("span");
+                n.className = "text-sm text-gray-600 ml-1";
+                n.textContent = state.counts[key] ?? 0;   // textContent: no HTML injection
+                btn.append(emoji, n);
+                btn.addEventListener("click", () => sendReaction(key));
+                bar.append(btn);
+            }
+            if (state.mine) document.getElementById("react-msg").textContent = "Thanks for your reaction!";
+        }
+
+        async function sendReaction(key) {
+            try {
+                const r = await fetch(reactUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: key }) });
+                const data = await r.json();
+                if (data.counts) renderReactions(data);
+            } catch (e) { console.error("Reaction failed:", e); }
+        }
+
+        async function loadReactions() {
+            if (!reactUrl || reactUrl.startsWith("{{")) return;   // backend not set up: keep hidden
+            try {
+                const data = await (await fetch(reactUrl)).json();
+                if (!data.counts) return;
+                renderReactions(data);
+                document.getElementById("reactions").classList.remove("hidden");
+            } catch (e) { console.error("Reactions unavailable:", e); }
+        }
+        loadReactions();
     </script>
 
     <!-- Mermaid (dark theme), rendered when the project tab is first opened -->

@@ -190,6 +190,95 @@ resource "terraform_data" "url_invoke_permission" {
   }
 }
 
+# ---------- Reactions backend (one reaction per IP) ----------
+
+resource "aws_dynamodb_table" "reactions" {
+  name         = "cloud-resume-reactions-${random_id.suffix.hex}"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "pk" # "counts" or "vote#<salted IP hash>"
+
+  attribute {
+    name = "pk"
+    type = "S"
+  }
+}
+
+# Salt for the IP hash, so the table never holds a raw or easily reversed IP.
+resource "random_id" "ip_salt" {
+  byte_length = 16
+}
+
+resource "aws_iam_role" "reactions" {
+  name               = "cloud-resume-reactions-${random_id.suffix.hex}"
+  assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
+}
+
+resource "aws_iam_role_policy_attachment" "reactions_logs" {
+  role       = aws_iam_role.reactions.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+# Least privilege: read and write items in one table. No scan, no delete.
+data "aws_iam_policy_document" "reactions_ddb" {
+  statement {
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"]
+    resources = [aws_dynamodb_table.reactions.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "reactions_ddb" {
+  name   = "reactions-table"
+  role   = aws_iam_role.reactions.id
+  policy = data.aws_iam_policy_document.reactions_ddb.json
+}
+
+data "archive_file" "reactions" {
+  type        = "zip"
+  source_file = "${path.module}/lambda/reactions.py"
+  output_path = "${path.module}/reactions.zip"
+}
+
+resource "aws_lambda_function" "reactions" {
+  function_name    = "cloud-resume-reactions-${random_id.suffix.hex}"
+  role             = aws_iam_role.reactions.arn
+  handler          = "reactions.lambda_handler"
+  runtime          = "python3.12"
+  filename         = data.archive_file.reactions.output_path
+  source_code_hash = data.archive_file.reactions.output_base64sha256
+  timeout          = 5
+  memory_size      = 128
+
+  # Cost cap: a bot flood cannot scale past 2 parallel runs.
+  # Needs an account concurrency quota above 10; set to -1 if apply fails.
+  reserved_concurrent_executions = 2
+
+  environment {
+    variables = {
+      TABLE_NAME = aws_dynamodb_table.reactions.name
+      IP_SALT    = random_id.ip_salt.hex
+    }
+  }
+}
+
+resource "aws_lambda_function_url" "reactions" {
+  function_name      = aws_lambda_function.reactions.function_name
+  authorization_type = "NONE"
+
+  cors {
+    allow_origins = [local.site_url] # only the CloudFront site, not "*"
+    allow_methods = ["GET", "POST"]
+    allow_headers = ["content-type"]
+  }
+}
+
+resource "terraform_data" "reactions_url_invoke_permission" {
+  triggers_replace = [aws_lambda_function.reactions.arn]
+
+  provisioner "local-exec" {
+    command = "aws lambda add-permission --region ap-southeast-1 --function-name ${aws_lambda_function.reactions.function_name} --statement-id FunctionURLInvokeAllowPublicAccess --action lambda:InvokeFunction --principal '*' --invoked-via-function-url >/dev/null 2>&1 || true"
+  }
+}
+
 # ---------- GitHub Actions deploy role (OIDC, no stored keys) ----------
 
 resource "aws_iam_openid_connect_provider" "github" {
@@ -257,6 +346,10 @@ output "distribution_id" {
 
 output "counter_url" {
   value = aws_lambda_function_url.counter.function_url
+}
+
+output "reactions_url" {
+  value = aws_lambda_function_url.reactions.function_url
 }
 
 output "deploy_role_arn" {

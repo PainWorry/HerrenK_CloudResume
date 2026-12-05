@@ -32,10 +32,11 @@ jobs:
         env:
           CF_URL: ${{ vars.CF_URL }}
           COUNTER_URL: ${{ vars.COUNTER_URL }}
+          REACT_URL: ${{ vars.REACT_URL }} # empty until set: the reaction bar stays hidden
         run: |
           mkdir -p dist
-          sed -e "s|{{CF_URL}}|${CF_URL}|g" -e "s|{{COUNTER_URL}}|${COUNTER_URL}|g" index.html > dist/index.html
-          if grep -q -E '\{\{(CF_URL|COUNTER_URL)\}\}' dist/index.html; then
+          sed -e "s|{{CF_URL}}|${CF_URL}|g" -e "s|{{COUNTER_URL}}|${COUNTER_URL}|g" -e "s|{{REACT_URL}}|${REACT_URL}|g" index.html > dist/index.html
+          if grep -q -E '\{\{(CF_URL|COUNTER_URL|REACT_URL)\}\}' dist/index.html; then
             echo "::error::unreplaced placeholder; check repository variables"; exit 1
           fi
 
