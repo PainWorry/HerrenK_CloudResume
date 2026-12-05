@@ -1,5 +1,15 @@
 terraform {
-  required_version = ">= 1.5"
+  required_version = ">= 1.10" # S3 native state locking
+
+  # State in a versioned, private S3 bucket. The bucket name holds the account ID,
+  # so it is passed at init time:
+  #   terraform init -backend-config="bucket=herrenk-tfstate-<account-id>"
+  backend "s3" {
+    key          = "cloud-resume/terraform.tfstate"
+    region       = "ap-southeast-1"
+    encrypt      = true
+    use_lockfile = true
+  }
   required_providers {
     aws     = { source = "hashicorp/aws", version = "~> 5.0" }
     random  = { source = "hashicorp/random", version = "~> 3.0" }
@@ -220,10 +230,11 @@ resource "aws_iam_role_policy_attachment" "reactions_logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-# Least privilege: read and write items in one table. No scan, no delete.
+# Least privilege: item reads and writes in one table. No scan, no query.
+# DeleteItem removes a vote when a visitor unclicks.
 data "aws_iam_policy_document" "reactions_ddb" {
   statement {
-    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem"]
     resources = [aws_dynamodb_table.reactions.arn]
   }
 }

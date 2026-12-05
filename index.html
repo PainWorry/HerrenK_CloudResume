@@ -740,10 +740,8 @@ flowchart TB
                 const btn = document.createElement("button");
                 const picked = state.mine === key;
                 btn.className = "px-3 py-1 rounded-full border text-lg transition " +
-                    (picked ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:bg-gray-50") +
-                    (state.mine ? " cursor-default" : "");
-                btn.disabled = Boolean(state.mine);
-                btn.title = key;
+                    (picked ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:bg-gray-50");
+                btn.title = picked ? "Click again to remove" : key;
                 const n = document.createElement("span");
                 n.className = "text-sm text-gray-600 ml-1";
                 n.textContent = state.counts[key] ?? 0;   // textContent: no HTML injection
@@ -751,15 +749,21 @@ flowchart TB
                 btn.addEventListener("click", () => sendReaction(key));
                 bar.append(btn);
             }
-            if (state.mine) document.getElementById("react-msg").textContent = "Thanks for your reaction!";
+            document.getElementById("react-msg").textContent = state.mine
+                ? "Thanks for your reaction! Click it again to remove it."
+                : "Did you like this resume? Leave a reaction.";
         }
 
+        let reacting = false;   // ignore double clicks while a request runs
         async function sendReaction(key) {
+            if (reacting) return;
+            reacting = true;
             try {
                 const r = await fetch(reactUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: key }) });
                 const data = await r.json();
                 if (data.counts) renderReactions(data);
             } catch (e) { console.error("Reaction failed:", e); }
+            finally { reacting = false; }
         }
 
         async function loadReactions() {
