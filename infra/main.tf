@@ -186,7 +186,9 @@ resource "terraform_data" "url_invoke_permission" {
   triggers_replace = [aws_lambda_function.counter.arn]
 
   provisioner "local-exec" {
-    command = "aws lambda add-permission --region ap-southeast-1 --function-name ${aws_lambda_function.counter.function_name} --statement-id FunctionURLInvokeAllowPublicAccess --action lambda:InvokeFunction --principal '*' --invoked-via-function-url >/dev/null 2>&1 || true"
+    command = "aws lambda add-permission --region ap-southeast-1 --function-name ${aws_lambda_function.counter.function_name} --statement-id FunctionURLInvokeAllowPublicAccess --action lambda:InvokeFunction --principal=* --invoked-via-function-url"
+    # Works in bash and Windows cmd. Fails on re-run when the permission exists: checked after apply.
+    on_failure = continue
   }
 }
 
@@ -248,9 +250,8 @@ resource "aws_lambda_function" "reactions" {
   timeout          = 5
   memory_size      = 128
 
-  # Cost cap: a bot flood cannot scale past 2 parallel runs.
-  # Needs an account concurrency quota above 10; set to -1 if apply fails.
-  reserved_concurrent_executions = 2
+  # No reserved concurrency: this account's quota is 10, and AWS keeps all 10
+  # unreserved. Raise the quota, then set reserved_concurrent_executions = 2 as a cost cap.
 
   environment {
     variables = {
@@ -275,7 +276,9 @@ resource "terraform_data" "reactions_url_invoke_permission" {
   triggers_replace = [aws_lambda_function.reactions.arn]
 
   provisioner "local-exec" {
-    command = "aws lambda add-permission --region ap-southeast-1 --function-name ${aws_lambda_function.reactions.function_name} --statement-id FunctionURLInvokeAllowPublicAccess --action lambda:InvokeFunction --principal '*' --invoked-via-function-url >/dev/null 2>&1 || true"
+    command = "aws lambda add-permission --region ap-southeast-1 --function-name ${aws_lambda_function.reactions.function_name} --statement-id FunctionURLInvokeAllowPublicAccess --action lambda:InvokeFunction --principal=* --invoked-via-function-url"
+    # Works in bash and Windows cmd. Fails on re-run when the permission exists: checked after apply.
+    on_failure = continue
   }
 }
 
