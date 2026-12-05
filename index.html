@@ -183,6 +183,7 @@
             <button id="resume-tab" class="nav-tab active">Resume</button>
             <button id="certificates-tab" class="nav-tab">Certificates</button>
             <button id="project-tab" class="nav-tab">Governance Audit Project</button>
+            <button id="fleet-tab" class="nav-tab">FleetPulse</button>
             <button id="runner-tab" class="nav-tab">CloudOps Runner</button>
         </nav>
 
@@ -330,6 +331,14 @@
                                 <p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
                                 <ul class="job-description">
                                     <li>Designing a read-only AWS audit with security and cost lanes: IAM, exposure (Access Analyzer, S3, Security Groups) and idle-resource checks, run through a per-account read-only role with temporary credentials.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">FleetPulse: GPS telemetry on k3s with GitOps canary delivery</p>
+                                <p><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/fleetpulse</a></p>
+                                <ul class="job-description">
+                                    <li><strong>GPS telemetry and car fleet monitoring:</strong> Detects silent vehicles and sends Telegram alerts through Prometheus rules (VehicleSilent) and Alertmanager. Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
+                                    <li><strong>Automatic version rollback:</strong> Canary rollouts through Argo Rollouts. A release that breaches the p95 latency threshold (5 s) is aborted, the stable version keeps serving, and git revert restores stable.</li>
                                 </ul>
                             </div>
                             <div>
@@ -540,6 +549,88 @@ flowchart TB
                 <p style="margin-top:.75rem;font-size:.75rem;color:#64748b">Each report opens with counts per severity and total estimated $/month, then the findings, then the top 5 actions.</p>
             </div>
 
+            <!-- Project Page: FleetPulse (GPS telemetry on k3s, GitOps canary), dark -->
+            <div id="fleet-page" class="dk hidden">
+                <div class="dk-hero">
+                    <span class="dk-badge">k3s on AWS &middot; GitOps</span>
+                    <h2>FleetPulse</h2>
+                    <p>GPS telemetry on k3s with GitOps canary delivery. 50 simulated trucks send GPS positions. The platform shows them on a live map, alerts on Telegram and email when trucks go silent, and rolls back a bad release automatically.</p>
+                    <div class="dk-chips"><span>AWS</span><span>Terraform</span><span>k3s</span><span>Argo CD</span><span>Argo Rollouts</span><span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>Redpanda</span><span>Valkey</span><span>FastAPI</span><span>GitHub Actions</span></div>
+                    <p style="margin-top:1rem"><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:underline">github.com/PainWorry/fleetpulse</a></p>
+                </div>
+
+                <h3 class="dk-h">What it does</h3>
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <p class="dk-h2">Fleet monitoring and alerts</p>
+                        <ul>
+                            <li>Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
+                            <li>Prometheus rule <code>VehicleSilent</code> fires when a truck sends nothing for more than 30 s.</li>
+                            <li>Alertmanager sends the alert to Telegram and email, with impact, next step, dashboard and runbook links.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Automatic rollback</p>
+                        <ul>
+                            <li>Canary rollouts through Argo Rollouts.</li>
+                            <li>A release that breaches the p95 latency threshold (5 s) is aborted.</li>
+                            <li>The stable version keeps serving, and <code>git revert</code> restores stable through Argo CD.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Delivery and security</p>
+                        <ul>
+                            <li>GitOps with Argo CD (app-of-apps), Helm and Kustomize.</li>
+                            <li>GitHub Actions with GitHub OIDC to AWS: no static keys.</li>
+                            <li>Trivy image scan; pytest, ruff and kubeconform checks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Live map</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/map.webp" alt="FleetPulse Leaflet map of Bangkok with 50 live trucks and 0 silent" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">Leaflet map: 50 live trucks, 0 silent, and the running release version.</p>
+                </div>
+
+                <h3 class="dk-h">Grafana: Fleet Health</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/grafana-fleet-health.png" alt="Grafana Fleet Health dashboard: active and silent vehicles, version per service, rollout phase, SLO error budget, points per second, latency p95" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">Active and silent vehicles, version per service, rollout phase, SLO error budget, points/s sent vs received vs processed, and E2E latency p95 for stable vs canary.</p>
+                </div>
+
+                <h3 class="dk-h">Telegram alerts</h3>
+                <div class="dk-grid">
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-vehicle-silent.png" alt="Telegram alert VehicleSilent listing 5 silent trucks" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">VehicleSilent: 5 trucks stopped sending GPS.</p>
+                    </div>
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-rollout-aborted.png" alt="Telegram alert RolloutAborted: new release stopped because it was too slow" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">RolloutAborted: the slow canary is stopped; the stable version keeps serving.</p>
+                    </div>
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-rollout-resolved.png" alt="Telegram message RESOLVED RolloutAborted" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">RESOLVED: Alertmanager sends the all-clear.</p>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Tools</h3>
+                <div class="dk-card" style="padding:0;overflow-x:auto">
+                <table class="dk-table">
+                    <tbody>
+                        <tr><td><b>Cloud &amp; IaC</b></td><td>AWS (EC2, VPC, IAM, ECR, S3, SSM Session Manager, Budgets), Terraform</td></tr>
+                        <tr><td><b>Kubernetes</b></td><td>k3s, Helm, Kustomize, Argo CD (GitOps, app-of-apps), Argo Rollouts (canary)</td></tr>
+                        <tr><td><b>CI/CD &amp; security</b></td><td>GitHub Actions, GitHub OIDC to AWS (no static keys), Trivy, Docker</td></tr>
+                        <tr><td><b>Observability</b></td><td>Prometheus, Grafana, Alertmanager (Telegram + email), SLO burn-rate alerts</td></tr>
+                        <tr><td><b>Data &amp; apps</b></td><td>Python, FastAPI, Redpanda (Kafka API), Valkey (Redis), Leaflet</td></tr>
+                        <tr><td><b>Quality</b></td><td>pytest, ruff, kubeconform</td></tr>
+                        <tr><td><b>Automation</b></td><td>PowerShell operator scripts, Bash (EC2 user data)</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
             <!-- Project Page: CloudOps Runner (WPF PowerShell plugin runner), dark -->
             <div id="runner-page" class="dk hidden">
                 <div class="dk-hero">
@@ -654,6 +745,7 @@ flowchart TB
             'resume-tab': 'resume-page',
             'certificates-tab': 'certificates-page',
             'project-tab': 'project-page',
+            'fleet-tab': 'fleet-page',
             'runner-tab': 'runner-page'
         };
 
