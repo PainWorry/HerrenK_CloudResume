@@ -109,6 +109,28 @@
             background-color: #f9fafb; /* gray-50 */
             padding: 1rem;
         }
+        /* Journey slides */
+        .sl-deck { position: relative; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 12px; overflow: hidden; color: #fff; }
+        .sl-slide { position: absolute; inset: 0; display: none; }
+        .sl-slide.active { display: block; }
+        .sl-photo { width: 100%; height: 100%; object-fit: cover; }
+        .sl-split { display: grid; grid-template-columns: 2fr 3fr; height: 100%; }
+        .sl-art { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .sl-art-light { background: #fff; }
+        .sl-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .sl-text { display: flex; flex-direction: column; justify-content: center; padding: 1rem 4rem 1rem 2.5rem; background: linear-gradient(135deg, #0b4fd8, #1e3a8a); }
+        .sl-kicker { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+        .sl-text h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.2; margin-top: .5rem; }
+        .sl-bluf { font-size: 1.3rem; margin-top: 1rem; color: #fde68a; }
+        .sl-text ul { margin-top: 1rem; padding-left: 1.1rem; list-style: disc; font-size: .95rem; line-height: 1.5; }
+        .sl-text li { margin-top: .4rem; }
+        .sl-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; cursor: pointer; }
+        .sl-btn:hover { background: rgba(0,0,0,.7); }
+        .sl-prev { left: .6rem; } .sl-next { right: .6rem; }
+        .sl-dots { position: absolute; bottom: .6rem; left: 0; right: 0; display: flex; justify-content: center; gap: .5rem; }
+        .sl-dots button { width: .6rem; height: .6rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.5); cursor: pointer; padding: 0; }
+        .sl-dots button.on { background: #fff; }
+        @media (max-width: 640px) { .sl-deck { aspect-ratio: auto; min-height: 30rem; } .sl-split { grid-template-columns: 1fr; grid-template-rows: 1fr 2fr; } .sl-text { padding: 1rem 3rem; } .sl-text h2 { font-size: 1.3rem; } }
         .cert-image {
             max-height: 100%;
             max-width: 100%;
@@ -185,6 +207,7 @@
             <button id="project-tab" class="nav-tab">Governance Audit Project</button>
             <button id="fleet-tab" class="nav-tab">FleetPulse</button>
             <button id="runner-tab" class="nav-tab">CloudOps Runner</button>
+            <button id="journey-tab" class="nav-tab">My Journey</button>
         </nav>
 
         <!-- Page Content -->
@@ -708,6 +731,41 @@ flowchart TB
                     </div>
                 </div>
             </div>
+            <!-- Journey Page: short slide deck -->
+            <div id="journey-page" class="p-6 hidden">
+                <div class="sl-deck" id="sl-deck" tabindex="0" aria-label="Career journey slides">
+                    <section class="sl-slide active">
+                        <div class="sl-split">
+                            <div class="sl-art sl-art-light"><img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-robotics.png" alt="Robotics and Automation Engineering logo"></div>
+                            <div class="sl-text">
+                                <p class="sl-kicker">Education</p>
+                                <h2>Robotics and Automation Engineering</h2>
+                                <p class="sl-bluf">It taught me engineering logic.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="sl-slide">
+                        <img class="sl-photo" src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-delta.webp" alt="Delta Electronics team photo">
+                    </section>
+                    <section class="sl-slide">
+                        <div class="sl-split">
+                            <div class="sl-art sl-art-light"><img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-onelink.png" alt="Onelink Technology logo"></div>
+                            <div class="sl-text">
+                                <p class="sl-kicker">Cloud Engineer &middot; Onelink Technology</p>
+                                <h2>I turn team pain points into AWS automation.</h2>
+                                <ul>
+                                    <li><strong>Outcome:</strong> security, cost, and change audits across 19 regions.</li>
+                                    <li><strong>Proof:</strong> about $2,650/month in savings identified; a GPS data fix tool at 5x speed with no training.</li>
+                                    <li><strong>Mechanism:</strong> Terraform, EventBridge, Athena, Lambda, and prototypes pitched to the CTO.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <button class="sl-btn sl-prev" id="sl-prev" aria-label="Previous slide">&#10094;</button>
+                    <button class="sl-btn sl-next" id="sl-next" aria-label="Next slide">&#10095;</button>
+                    <div class="sl-dots" id="sl-dots"></div>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -821,8 +879,35 @@ flowchart TB
             'certificates-tab': 'certificates-page',
             'project-tab': 'project-page',
             'fleet-tab': 'fleet-page',
-            'runner-tab': 'runner-page'
+            'runner-tab': 'runner-page',
+            'journey-tab': 'journey-page'
         };
+
+        // Journey slides: arrow buttons, keyboard arrows, dots
+        (function () {
+            const slides = [...document.querySelectorAll('#sl-deck .sl-slide')];
+            const dots = document.getElementById('sl-dots');
+            let cur = 0;
+            slides.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                b.addEventListener('click', () => go(i));
+                dots.appendChild(b);
+            });
+            function go(i) {
+                cur = (i + slides.length) % slides.length;
+                slides.forEach((s, n) => s.classList.toggle('active', n === cur));
+                [...dots.children].forEach((d, n) => d.classList.toggle('on', n === cur));
+            }
+            document.getElementById('sl-prev').addEventListener('click', () => go(cur - 1));
+            document.getElementById('sl-next').addEventListener('click', () => go(cur + 1));
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('journey-page').classList.contains('hidden')) return;
+                if (e.key === 'ArrowLeft') go(cur - 1);
+                if (e.key === 'ArrowRight') go(cur + 1);
+            });
+            go(0);
+        })();
 
         function showPage(activeTabId) {
             for (const [tabId, pageId] of Object.entries(tabs)) {
