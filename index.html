@@ -109,28 +109,6 @@
             background-color: #f9fafb; /* gray-50 */
             padding: 1rem;
         }
-        /* Journey slides */
-        .sl-deck { position: relative; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 12px; overflow: hidden; color: #fff; }
-        .sl-slide { position: absolute; inset: 0; display: none; }
-        .sl-slide.active { display: block; }
-        .sl-photo { width: 100%; height: 100%; object-fit: cover; }
-        .sl-split { display: grid; grid-template-columns: 2fr 3fr; height: 100%; }
-        .sl-art { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
-        .sl-art-light { background: #fff; }
-        .sl-art img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .sl-text { display: flex; flex-direction: column; justify-content: center; padding: 1rem 4rem 1rem 2.5rem; background: linear-gradient(135deg, #0b4fd8, #1e3a8a); }
-        .sl-kicker { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
-        .sl-text h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.2; margin-top: .5rem; }
-        .sl-bluf { font-size: 1.3rem; margin-top: 1rem; color: #fde68a; }
-        .sl-text ul { margin-top: 1rem; padding-left: 1.1rem; list-style: disc; font-size: .95rem; line-height: 1.5; }
-        .sl-text li { margin-top: .4rem; }
-        .sl-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 1.1rem; cursor: pointer; }
-        .sl-btn:hover { background: rgba(0,0,0,.7); }
-        .sl-prev { left: .6rem; } .sl-next { right: .6rem; }
-        .sl-dots { position: absolute; bottom: .6rem; left: 0; right: 0; display: flex; justify-content: center; gap: .5rem; }
-        .sl-dots button { width: .6rem; height: .6rem; border-radius: 50%; border: 0; background: rgba(255,255,255,.5); cursor: pointer; padding: 0; }
-        .sl-dots button.on { background: #fff; }
-        @media (max-width: 640px) { .sl-deck { aspect-ratio: auto; min-height: 30rem; } .sl-split { grid-template-columns: 1fr; grid-template-rows: 1fr 2fr; } .sl-text { padding: 1rem 3rem; } .sl-text h2 { font-size: 1.3rem; } }
         .cert-image {
             max-height: 100%;
             max-width: 100%;
@@ -207,7 +185,6 @@
             <button id="project-tab" class="nav-tab">Governance Audit Project</button>
             <button id="fleet-tab" class="nav-tab">FleetPulse</button>
             <button id="runner-tab" class="nav-tab">CloudOps Runner</button>
-            <button id="journey-tab" class="nav-tab">My Journey</button>
         </nav>
 
         <!-- Page Content -->
@@ -234,39 +211,45 @@
                                     Linkedin: Herren Karsemsak
                                 </a>
                             </li>
-                            <li class="flex items-center"><a href="https://github.com/PainWorry" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry</a></li>
-                            <li>Military Exempt</li>
                         </ul>
                     </section>
 
                     <!-- About Me Section -->
                     <section class="mb-6">
                         <h2 class="section-title">About Me</h2>
-                        <p class="text-sm text-gray-700 leading-relaxed">Cloud Engineer who runs AWS day to day, automating processes, turning team pain points into working tools. Provisions EC2, VPC, and Security Groups with Terraform. Built security, cost, and change audits across 19 regions. Turned non-technical teams' needs into prototypes pitched to the CTO. Designing an AI engineering assistant with live AWS diagnostics, and built a resilient GPS telemetry workflow on Kubernetes with automatic rollback. English-proficient for technical documentation (TOEIC 925/990).</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Cloud Engineer with about 11 months of hands-on experience building and operating AWS infrastructure (EC2, VPC, Security Groups, S3, CloudWatch) with Terraform and GitHub Actions CI/CD. Troubleshoots Linux and networking issues, applies least-privilege access, and sets up monitoring and alerting. Reviews every Terraform plan before apply, including when AI tools draft the code. Builds practical AI-agent automation for cloud and DevOps workflows with Claude, the Anthropic API, and Claude Code, with human-in-the-loop review. Azure Fundamentals certified. English-proficient for technical documentation (TOEIC 925/990).
+                        </p>
                     </section>
 
                     <!-- Skills Section -->
-<section class="mb-6">
-<h2 class="section-title">Skills</h2>
-<div class="text-sm text-gray-700">
-<p class="skill-category">AWS &amp; IaC</p>
-<p class="mt-1">AWS (EC2, VPC, Security Groups, NACLs, S3, IAM, CloudWatch, SSM, EventBridge, Lambda, SNS); Terraform (S3 remote backend, state locking)</p>
-<p class="skill-category">CI/CD &amp; Monitoring</p>
-<p class="mt-1">GitHub Actions (OIDC, deployment automation); Argo CD, Argo Rollouts, Prometheus, Alertmanager; Git</p>
-<p class="skill-category">Networking &amp; Security</p>
-<p class="mt-1">VPC route tables, NACLs, Security Groups (least privilege), IAM, SSM Session Manager</p>
-<p class="skill-category">Linux &amp; Scripting</p>
-<p class="mt-1">Ubuntu, Debian, Amazon Linux; Bash, Python (boto3), AWS CLI, SQL</p>
-<p class="skill-category">Containers</p>
-<p class="mt-1">Docker, Kubernetes (k3s)</p>
-<p class="skill-category">AI &amp; Automation</p>
-<p class="mt-1">AI assistance/Coding agent set up, AI Implementation, Token Optimization, Skill.md Optimization</p>
-<p class="skill-category">Languages</p>
-<p class="mt-1">Thai (Native), English, Japanese (Basic)</p>
-</div>
-</section>
+                    <section class="mb-6">
+                        <h2 class="section-title">Skills</h2>
+                        <div class="text-sm text-gray-700">
+                            <p class="skill-category">Cloud &amp; IaC</p>
+                            <p class="mt-1">AWS (EC2, VPC, Security Groups, NACLs, S3, CloudFront, Lambda, IAM, Route 53, CloudWatch, SSM, EventBridge, SNS); Terraform (S3 remote backend, state locking); Azure Fundamentals (certified)</p>
+                            <p class="skill-category">CI/CD &amp; Monitoring</p>
+                            <p class="mt-1">GitHub Actions (CI/CD pipelines, OIDC authentication, deployment automation); Git; CloudWatch alarms and SNS alerting</p>
+                            <p class="skill-category">Networking &amp; Security</p>
+                            <p class="mt-1">VPC route tables, NACLs, Security Groups (least privilege), IAM, SSM Session Manager, troubleshooting SSH and VPN connectivity</p>
+                            <p class="skill-category">Linux &amp; Scripting</p>
+                            <p class="mt-1">Ubuntu, Debian, Amazon Linux; Bash, Python (boto3), AWS CLI, SQL</p>
+                            <p class="skill-category">Containers</p>
+                            <p class="mt-1">Docker &amp; Kubernetes (fundamentals; TestDome skill test top 10%)</p>
+                            <p class="skill-category">Databases &amp; Cache</p>
+                            <p class="mt-1">DynamoDB, Amazon RDS (PostgreSQL/MySQL basics), ElastiCache (Valkey 8.0, Redis basics)</p>
+                            <p class="skill-category">AI &amp; Automation</p>
+                            <p class="mt-1">AI agents with Claude, Anthropic API, and Claude Code; custom Skills (SKILL.md), tool calling, Python and API integration; prompt and context engineering; token optimization (prompt caching, batching, model and effort selection); output validation, guardrails, human-in-the-loop review</p>
+                            <p class="skill-category">Languages</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>Thai (Native)</li>
+                                <li>English: TOEIC 925/990</li>
+                                <li>Japanese (Basic)</li>
+                            </ul>
+                        </div>
+                    </section>
 
-<!-- Education Section -->
+                    <!-- Education Section -->
                     <section>
                         <h2 class="section-title">Education</h2>
                         <div class="text-sm">
@@ -280,126 +263,96 @@
                 <!-- Right Column -->
                 <div class="md:col-span-2">
                     <!-- Work Experience Section -->
-<section class="mb-6">
-<h2 class="section-title">Work Experience</h2>
-<div class="space-y-6">
-<div>
-<p class="job-title">Cloud Engineer &amp; DevOps Specialist</p>
-<p class="job-company">Onelink Technology Co., Ltd. (Bangkok, Thailand)</p>
-<p class="job-date">Jan 2026 - Present</p>
-<ul class="job-description">
-<li><strong>Routine AWS operations</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li>Provision EC2, VPC subnets, route tables, and Security Groups with Terraform across multiple environments and check Security Group rules for least privilege.</li>
-    <li>Set up CloudWatch alarms for EC2 health, CPU, and disk.</li>
-    <li>Use SSM Session Manager instead of inbound SSH.</li>
-    <li>Diagnosed SSH timeouts and VPN routing failures by checking VPC route tables, NACLs, and Security Groups.</li>
-  </ul></li>
-<li><strong>Governance</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li><strong>Security audit:</strong> Monthly read-only review of IAM and external exposure, with a monthly report.</li>
-    <li><strong>Cost audit:</strong> Monthly Cost Explorer report and waste finder for stopped EC2, unattached EBS, and idle resources. Identified about $2,650/month in savings.</li>
-    <li><strong>Change audit:</strong> Weekly change report and root-activity alert across 19 regions, built on EventBridge, Athena, and Lambda.</li>
-    <li><strong>Drift detection (design):</strong> AWS Terraform drift detection and reconcile workflow on GitHub Actions with OIDC.</li>
-  </ul></li>
-<li><strong>Internal tools</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li><strong>Telemetry database reprocessing automation tool (GPS Data Rerun):</strong> Automation web application tools for support to fix wrong GPS data caused by network delay. Achieves 5x speed with no training needed.</li>
-    <li><strong>Automated explanation letters (DLT generator, staging):</strong> Automation script for generating standard PDF letters from GPS logs for disputed traffic-violation cases from DLT.</li>
-  </ul></li>
-<li><strong>Cross-team delivery (Digital Technology support team, weeks 33–43, 2026)</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li><strong>Requirements:</strong> Interviewed staff in non-technical departments and turned their daily pain points into technical requirements.</li>
-    <li><strong>Prototyping:</strong> Built the proof-of-concept prototypes myself.</li>
-    <li><strong>Stakeholders:</strong> Worked with the department head to set priorities and pitched the solutions to the CTO.</li>
-    <li><strong>Follow-up:</strong> Tracked follow-ups and deliverables across teams.</li>
-    <li><strong>Mentoring:</strong> Mentored new IT support hires with a 2-week plan on Linux CLI, server health checks, and basic SQL.</li>
-  </ul></li>
-<li><strong>GPS Data Analysis AI (Cost optimization recommendation AI chat bot analyse from GPS database)</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li><strong>Trip cost estimation:</strong> Compare trip cost of each car model to find the most suitable car with lowest cost.</li>
-    <li><strong>Car maintenance recommendation:</strong> Calculate when a customer should do maintenance on their car based on GPS data.</li>
-    <li><strong>Car model change recommendation:</strong> Do cost calculation for customers to decide when to stop using old high fuel cost cars.</li>
-  </ul></li>
-<li><strong>OpsBot: AI engineering assistant with shared team memory and live AWS diagnostics</strong>
-  <ul class="list-disc pl-5 mt-1 space-y-1">
-    <li><strong>One-line request, full engineering context:</strong> Turns short Thai or English requests from PMs, developers, and QA into evidence-backed answers for a GPS telemetry platform. Resolves the project, environment, owner, and EC2 instances from a shared Postgres memory and AWS resource tags.</li>
-    <li><strong>Shared memory across the delivery lifecycle:</strong> Keeps projects, deployments, incidents, decisions, and runbooks in one record. The bot drafts explanation documents, creates tickets, and routes work to the right team, so requesters do not have to explain the context again.</li>
-    <li><strong>Live server checks, one-click approvals:</strong> Runs diagnostics such as disk usage on EC2 through AWS Systems Manager Run Command and attaches the results to each answer. Sends production actions to Cloud approvers as one-click Adaptive Card approvals, and logs every action for audit.</li>
-  </ul></li>
-</ul>
-</div>
-<div>
-<p class="job-title">Automation Engineer</p>
-<p class="job-company">Delta Electronics (Thailand) PCL. (Samut Prakan, Thailand)</p>
-<p class="job-date">Jul 2025 - Oct 2025</p>
-<ul class="job-description">
-<li>Maintained automated production machinery and diagnosed control-system faults to reduce line stoppages.</li>
-</ul>
-</div>
-<div>
-<p class="job-title">Automation Engineer &amp; Technical Instructor</p>
-<p class="job-company">Prima Automation Technology (Rayong, Thailand)</p>
-<p class="job-date">Jan 2024 - Jul 2025</p>
-<ul class="job-description">
-<li>Made PLC training kits and arranged PLC training workshops.</li>
-</ul>
-</div>
-</div>
-</section>
+                    <section class="mb-6">
+                        <h2 class="section-title">Work Experience</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="job-title">Cloud Engineer</p>
+                                <p class="job-company">Onelink Technology Co., Ltd. (Bangkok, Thailand)</p>
+                                <p class="job-date">Jan 2026 - Present</p>
+                                <ul class="job-description">
+                                    <li><strong>Terraform &amp; AWS provisioning:</strong> Provision EC2, VPC subnets, route tables, and Security Groups with Terraform across multiple environments. Review every Terraform plan before apply and check Security Group inbound rules for least privilege. Use AI assistants to draft HCL, then review and test manually.</li>
+                                    <li><strong>CI/CD &amp; drift detection:</strong> Built Terraform drift-detection, reconcile, and rollback workflows on GitHub Actions using OIDC authentication (no stored AWS keys) and an S3 remote backend with state locking. Detected drift opens a ClickUp task automatically, and rollback aborts if it would destroy more than 5 resources.</li>
+                                    <li><strong>Cost optimization:</strong> Proposed AWS cost reductions of about $2,650/month (about $31,800/year) by auditing spend and removing idle and orphaned resources (stopped EC2, unattached EBS) with AWS CLI, Python (boto3), and Bash.</li>
+                                    <li><strong>Linux &amp; networking troubleshooting:</strong> Configure Linux EC2 instances via CLI. Diagnosed SSH timeouts, VPN routing, and connectivity issues by checking VPC route tables, NACLs, and Security Groups.</li>
+                                    <li><strong>Monitoring &amp; alerting:</strong> Set up CloudWatch alarms for EC2 health, CPU, and disk usage so the team is alerted before capacity limits are reached.</li>
+                                    <li><strong>Secure access:</strong> Use SSM Session Manager to inspect logs and run maintenance without opening inbound SSH (port 22), following least-privilege IAM and Security Group practices.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">Automation Engineer</p>
+                                <p class="job-company">Delta Electronics (Thailand) PCL. (Samut Prakan, Thailand)</p>
+                                <p class="job-date">Jul 2025 - Oct 2025</p>
+                                <ul class="job-description">
+                                    <li>Maintained automated production machinery and diagnosed control-system faults to reduce line stoppages.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
 
-<!-- Projects Section -->
-<section class="mb-6">
-<h2 class="section-title">Hands-on Cloud Projects</h2>
-<div class="space-y-4 text-sm text-gray-700">
-<div>
-<p class="job-title">FleetPulse: GPS telemetry notify system with GitOps bad commit protection</p>
-<p><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/fleetpulse</a></p>
-<ul class="job-description">
-<li><strong>GPS telemetry and car fleet monitoring:</strong> Detects silent vehicles and sends Telegram alerts through Prometheus rules (VehicleSilent) and Alertmanager. Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
-<li><strong>Automatic version rollback:</strong> Canary rollouts through Argo Rollouts. A release that breaches the p95 latency threshold (5 s) is aborted, the stable version keeps serving, and git revert restores stable.</li>
-</ul>
-</div>
-<div>
-<p class="job-title">AWS Governance Audit (Security + Cost)</p>
-<p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
-<ul class="job-description">
-<li><strong>AWS audit window app:</strong> Security and cost audits run through a read-only IAM role with temporary credentials. They cover security risks such as IAM with no MFA, external S3 or network exposure, and notify potential cost reduction such as idle or unused resources.</li>
-</ul>
-</div>
-<div>
-<p class="job-title">CloudOps Runner: Windows desktop launcher for AWS audit and ops scripts</p>
-<p><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/CloudOpsRunner</a></p>
-<ul class="job-description">
-<li>One-click AWS cost, change, and security audits from a desktop app (no CLI skills needed), with dry-run and type-RUN safety gates, email alerts for long or stuck jobs, and Terraform backends that run the same audits on a monthly or weekly schedule.</li>
-</ul>
-</div>
-<div>
-<p class="job-title">Interactive Cloud Resume</p>
-<p><a href="https://github.com/PainWorry/HerrenK_CloudResume" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/HerrenK_CloudResume</a></p>
-<ul class="job-description">
-<li>Static resume site on AWS, defined in Terraform and deployed with GitHub Actions.</li>
-</ul>
-</div>
-</div>
-</section>
+                    <!-- Internship Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Internships</h2>
+                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                            <li><strong>Technology Instrument Co., Ltd.</strong> &mdash; built a Java/SQL automation tool</li>
+                            <li><strong>Taiyo Co., Ltd., Japan</strong> &mdash; machine control debugging</li>
+                            <li><strong>NECTEC NSTDA</strong> &mdash; Linux-based IoT monitoring on Jetson Nano</li>
+                        </ul>
+                    </section>
 
-<!-- Certifications Section -->
-<section>
-<h2 class="section-title">Certifications</h2>
-<ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
-<li>AWS Solutions Architect Associate (2026)</li>
-<li>Microsoft Certified: Azure Fundamentals (2025)</li>
-<li>AWS Certified Cloud Practitioner (2024)</li>
-<li>Claude Code 101 (2026)</li>
-<li>KBTG Cyber Security Classnest (2025)</li>
-<li>HackerRank SQL (Advanced) (2025)</li>
-<li>TestDome Docker &amp; Kubernetes, top 10% (2025)</li>
-</ul>
-</section>
-</div>
+                    <!-- Certifications Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Certifications &amp; Learning</h2>
+                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                            <li>AWS Certified Cloud Practitioner (2024)</li>
+                            <li>Microsoft Certified: Azure Fundamentals (2025)</li>
+                            <li>KBTG Cyber Security Classnest (2025)</li>
+                            <li>HackerRank SQL (Advanced) (2025)</li>
+                            <li>TestDome Docker &amp; Kubernetes skill tests, top 10% (2025)</li>
+                            <li>CS50 (2026)</li>
+                            <li>Claude Code 101 (2026)</li>
+                            <li>In progress: AWS Solutions Architect Associate, Cantrill course (2026)</li>
+                        </ul>
+                    </section>
 
-<!-- Reactions: one per IP, hidden until REACT_URL is set -->
+                    <!-- Projects Section -->
+                    <section>
+                        <h2 class="section-title">Hands-on Cloud Projects</h2>
+                        <div class="space-y-4 text-sm text-gray-700">
+                            <div>
+                                <p class="job-title">Cloud Resume Challenge (S3, CloudFront)</p>
+                                <p><a href="{{CF_URL}}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{{CF_URL}}</a></p>
+                                <ul class="job-description">
+                                    <li>Hosted this resume on a private S3 bucket behind CloudFront over HTTPS using Origin Access Control. Infrastructure is defined in Terraform.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">AWS Governance Audit (Security + Cost)</p>
+                                <p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
+                                <ul class="job-description">
+                                    <li>Designing a read-only AWS audit with security and cost lanes: IAM, exposure (Access Analyzer, S3, Security Groups) and idle-resource checks, run through a per-account read-only role with temporary credentials.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">FleetPulse: GPS telemetry on k3s with GitOps canary delivery</p>
+                                <p><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/fleetpulse</a></p>
+                                <ul class="job-description">
+                                    <li><strong>GPS telemetry and car fleet monitoring:</strong> Detects silent vehicles and sends Telegram alerts through Prometheus rules (VehicleSilent) and Alertmanager. Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
+                                    <li><strong>Automatic version rollback:</strong> Canary rollouts through Argo Rollouts. A release that breaches the p95 latency threshold (5 s) is aborted, the stable version keeps serving, and git revert restores stable.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">CloudOps Runner (WPF, .NET 8, PowerShell)</p>
+                                <p><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/CloudOpsRunner</a></p>
+                                <ul class="job-description">
+                                    <li>Built a Windows app that runs PowerShell AWS scripts from forms defined in plugin.json, with a credential check and a typed RUN gate before any real action.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Reactions: one per IP, hidden until REACT_URL is set -->
                 <section id="reactions" class="md:col-span-3 hidden">
                     <div class="border-t border-gray-200 pt-6 text-center">
                         <p class="text-sm text-gray-500 mb-3" id="react-msg">Did you like this resume? Leave a reaction.</p>
@@ -434,7 +387,6 @@
                         <div class="cert-text-container">
                             <h3 class="cert-title">Microsoft Certified: Azure Fundamentals</h3>
                             <p class="cert-issuer">Issued by Microsoft</p>
-                            <a href="https://learn.microsoft.com/api/credentials/share/en-us/HerrenKarsemsak-7469/8116AFA252055A5E?sharingId=B397EE1B1343DEB" target="_blank" rel="noopener noreferrer" class="cert-link">View Credential &rarr;</a>
                         </div>
                     </div>
 
@@ -451,24 +403,32 @@
                             </a>
                         </div>
                     </div>
+                    
 
-                    <!-- Certificate: Claude Code 101 -->
+                    <!-- Certificate: CS50 -->
                     <div class="cert-card">
-                        <div class="cert-image-container"><img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/claude-code-101.png" alt="Claude Code 101 Course Completion Badge" class="cert-image"></div>
+                        <div class="cert-image-container" style="background-color:#a41034"><span style="font-size:3rem;font-weight:800;color:#fff;letter-spacing:.05em">CS50</span></div>
                         <div class="cert-text-container">
-                            <h3 class="cert-title">Claude Code 101</h3>
-                            <p class="cert-issuer">Anthropic &middot; 2026</p>
-                            <a href="https://academy.claude.com/verify/588869d03e449b35f8749533d33aa516" target="_blank" rel="noopener noreferrer" class="cert-link">View Credential &rarr;</a>
+                            <h3 class="cert-title">CS50</h3>
+                            <p class="cert-issuer">Harvard &middot; 2026</p>
                         </div>
                     </div>
 
-                    <!-- AWS Solutions Architect Associate -->
+                    <!-- Certificate: Claude Code 101 -->
                     <div class="cert-card">
-                        <div class="cert-image-container"><img src="https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" alt="AWS Certified Solutions Architect Associate Badge" class="cert-image"></div>
+                        <div class="cert-image-container" style="background-color:#d97757"><span style="font-size:2.2rem;font-weight:800;color:#fff">Claude Code 101</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">Claude Code 101</h3>
+                            <p class="cert-issuer">Anthropic &middot; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Learning: AWS Solutions Architect (in progress) -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#232f3e"><span style="font-size:1.6rem;font-weight:700;color:#ff9900;text-align:center;line-height:1.3">AWS Solutions Architect<br>Associate</span></div>
                         <div class="cert-text-container">
                             <h3 class="cert-title">AWS Solutions Architect Associate</h3>
-                            <p class="cert-issuer">Issued by Amazon Web Services &middot; 2026</p>
-                            <a href="https://www.credly.com/badges/b1b1cef9-84d5-4775-893d-1c0eed3a53cf/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-link">View Credential &rarr;</a>
+                            <p class="cert-issuer">In progress (2026) &middot; Cantrill course</p>
                         </div>
                     </div>
                 </div>
@@ -731,41 +691,6 @@ flowchart TB
                     </div>
                 </div>
             </div>
-            <!-- Journey Page: short slide deck -->
-            <div id="journey-page" class="p-6 hidden">
-                <div class="sl-deck" id="sl-deck" tabindex="0" aria-label="Career journey slides">
-                    <section class="sl-slide active">
-                        <div class="sl-split">
-                            <div class="sl-art sl-art-light"><img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-robotics.png" alt="Robotics and Automation Engineering logo"></div>
-                            <div class="sl-text">
-                                <p class="sl-kicker">Education</p>
-                                <h2>Robotics and Automation Engineering</h2>
-                                <p class="sl-bluf">It taught me engineering logic.</p>
-                            </div>
-                        </div>
-                    </section>
-                    <section class="sl-slide">
-                        <img class="sl-photo" src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-delta.webp" alt="Delta Electronics team photo">
-                    </section>
-                    <section class="sl-slide">
-                        <div class="sl-split">
-                            <div class="sl-art sl-art-light"><img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/slide-onelink.png" alt="Onelink Technology logo"></div>
-                            <div class="sl-text">
-                                <p class="sl-kicker">Cloud Engineer &middot; Onelink Technology</p>
-                                <h2>I turn team pain points into AWS automation.</h2>
-                                <ul>
-                                    <li><strong>Outcome:</strong> security, cost, and change audits across 19 regions.</li>
-                                    <li><strong>Proof:</strong> about $2,650/month in savings identified; a GPS data fix tool at 5x speed with no training.</li>
-                                    <li><strong>Mechanism:</strong> Terraform, EventBridge, Athena, Lambda, and prototypes pitched to the CTO.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </section>
-                    <button class="sl-btn sl-prev" id="sl-prev" aria-label="Previous slide">&#10094;</button>
-                    <button class="sl-btn sl-next" id="sl-next" aria-label="Next slide">&#10095;</button>
-                    <div class="sl-dots" id="sl-dots"></div>
-                </div>
-            </div>
         </main>
     </div>
 
@@ -879,35 +804,8 @@ flowchart TB
             'certificates-tab': 'certificates-page',
             'project-tab': 'project-page',
             'fleet-tab': 'fleet-page',
-            'runner-tab': 'runner-page',
-            'journey-tab': 'journey-page'
+            'runner-tab': 'runner-page'
         };
-
-        // Journey slides: arrow buttons, keyboard arrows, dots
-        (function () {
-            const slides = [...document.querySelectorAll('#sl-deck .sl-slide')];
-            const dots = document.getElementById('sl-dots');
-            let cur = 0;
-            slides.forEach((_, i) => {
-                const b = document.createElement('button');
-                b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-                b.addEventListener('click', () => go(i));
-                dots.appendChild(b);
-            });
-            function go(i) {
-                cur = (i + slides.length) % slides.length;
-                slides.forEach((s, n) => s.classList.toggle('active', n === cur));
-                [...dots.children].forEach((d, n) => d.classList.toggle('on', n === cur));
-            }
-            document.getElementById('sl-prev').addEventListener('click', () => go(cur - 1));
-            document.getElementById('sl-next').addEventListener('click', () => go(cur + 1));
-            document.addEventListener('keydown', (e) => {
-                if (document.getElementById('journey-page').classList.contains('hidden')) return;
-                if (e.key === 'ArrowLeft') go(cur - 1);
-                if (e.key === 'ArrowRight') go(cur + 1);
-            });
-            go(0);
-        })();
 
         function showPage(activeTabId) {
             for (const [tabId, pageId] of Object.entries(tabs)) {
