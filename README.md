@@ -57,6 +57,27 @@ infra/lambda/reactions.py            emoji reactions
 
 ## Deploy
 
+I only run `git push`. Everything after that is automatic ([deploy.yml](.github/workflows/deploy.yml)).
+
+```mermaid
+flowchart TD
+  A(["1. I edit my resume and git push"]) --> B["2. GitHub sees the change and starts a robot"]
+  B --> C["3. Robot logs in to AWS with a temporary pass (OIDC), no saved password"]
+  C --> D{"4. Is the page complete?"}
+  D -->|"no"| X["Stop: a broken page never goes live"]
+  D -->|"yes"| E["5. Copy the page to S3 storage"]
+  E --> F["6. Tell CloudFront: forget the old copy"]
+  F --> G(["7. Visitors see the new resume"])
+```
+
+1. **Push.** I change `index.html` and run `git push`. That is the only manual step.
+2. **Start.** GitHub Actions sees the push and starts a temporary runner.
+3. **Log in.** GitHub OIDC gets a short-lived AWS role session. No AWS keys are stored in GitHub.
+4. **Check.** The runner fills in the real URLs. If one is missing, it stops.
+5. **Upload.** The page is copied to the private S3 bucket.
+6. **Refresh.** A CloudFront invalidation drops the old cached page.
+7. **Live.** Visitors see the new version.
+
 The page is rendered at deploy time. `index.html` holds the placeholders `{{CF_URL}}`,
 `{{COUNTER_URL}}` and `{{REACT_URL}}`. The workflow fills them from repository variables.
 It fails if any placeholder is left.
