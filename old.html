@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herren Karsemsak - Resume</title>
+    <!-- Importing Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5; /* A light gray background */
+        }
+        .main-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 700; /* bold */
+            color: #1d4ed8; /* blue-700 */
+            border-bottom: 2px solid #dbeafe; /* blue-100 */
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .job-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1f2937; /* gray-800 */
+        }
+        .job-company {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #374151; /* gray-700 */
+        }
+        .job-date {
+            font-size: 0.875rem; /* text-sm */
+            color: #6b7280; /* gray-500 */
+            font-style: italic;
+        }
+        .job-description {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            color: #4b5563; /* gray-600 */
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .skill-category {
+            font-weight: 600;
+            margin-top: 0.75rem;
+            color: #374151; /* gray-700 */
+        }
+        .header-bg {
+            background-color: #1d4ed8; /* blue-700 */
+        }
+        .contact-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        /* Navigation Tab Styles */
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #6b7280; /* gray-500 */
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-tab:hover {
+            color: #374151; /* gray-700 */
+        }
+        .nav-tab.active {
+            color: #1d4ed8; /* blue-700 */
+            font-weight: 600;
+            border-bottom-color: #1d4ed8;
+        }
+        
+        /* Certificate Card Styles */
+        .cert-card {
+            border: 1px solid #e5e7eb; /* gray-200 */
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .cert-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .cert-image-container {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9fafb; /* gray-50 */
+            padding: 1rem;
+        }
+        .cert-image {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        .cert-text-container {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cert-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2937; /* gray-800 */
+        }
+        .cert-issuer {
+            font-size: 0.9rem;
+            color: #6b7280; /* gray-500 */
+            margin-top: 0.25rem;
+            flex-grow: 1;
+        }
+        .cert-link {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #1d4ed8; /* blue-700 */
+            text-decoration: none;
+        }
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Dark project page */
+        .dk{background:#0b1020;color:#cbd5e1;padding:2rem;font-size:.9rem;line-height:1.6}
+        .dk-hero{padding:1.5rem;border:1px solid #1e293b;border-radius:12px;background:radial-gradient(1200px 300px at 0% 0%,#1e1b4b 0%,#0b1020 70%)}
+        .dk-hero h2{font-size:1.8rem;font-weight:700;color:#f8fafc;margin:.6rem 0 .25rem}
+        .dk-hero p{color:#94a3b8;max-width:46rem}
+        .dk-badge{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24;border:1px solid #78350f;background:#1c1405;padding:.15rem .6rem;border-radius:999px}
+        .dk-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+        .dk-chips span{font-size:.72rem;color:#93c5fd;background:#0f1b3d;border:1px solid #1e3a8a;padding:.15rem .6rem;border-radius:999px}
+        .dk-h{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#60a5fa;margin:2rem 0 .75rem}
+        .dk-h2{font-size:1rem;font-weight:600;color:#f1f5f9;margin-bottom:.5rem}
+        .dk-card{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:1.25rem}
+        .dk-card ul{list-style:disc;margin-left:1.1rem}.dk-card li{margin:.3rem 0}
+        .dk-card b{color:#e2e8f0}
+        .dk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+        .dk-diagram{overflow-x:auto;text-align:center}
+        .dk-diagram .mermaid{background:transparent;color:#e2e8f0;margin:0;font-family:Inter,sans-serif;white-space:pre}
+        .dk-diagram .mermaid svg{display:block;margin:0 auto}
+        .dk code{background:#1e293b;color:#fbbf24;padding:.05rem .35rem;border-radius:4px;font-size:.8em}
+        .dk-code{background:#050814;border:1px solid #1e293b;border-radius:12px;padding:1rem 1.25rem;color:#a5b4fc;font-size:.78rem;overflow-x:auto;line-height:1.5}
+        .dk-table{width:100%;border-collapse:collapse;font-size:.82rem}
+        .dk-table th{text-align:left;color:#94a3b8;font-weight:600;padding:.7rem 1rem;background:#0b1224;border-bottom:1px solid #1e293b}
+        .dk-table td{padding:.7rem 1rem;border-top:1px solid #1e293b;vertical-align:top}
+        .sev{font-weight:600;font-size:.75rem;padding:.12rem .55rem;border-radius:999px;border:1px solid}
+        .sev.crit{color:#fca5a5;background:#450a0a;border-color:#7f1d1d}.sev.high{color:#fdba74;background:#431407;border-color:#7c2d12}
+        .sev.med{color:#fde047;background:#422006;border-color:#713f12}.sev.low{color:#86efac;background:#052e16;border-color:#14532d}
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header-bg text-white p-8 text-center">
+            <h1 class="text-5xl font-bold">HERREN KARSEMSAK</h1>
+            <p class="text-2xl mt-2 font-light">Cloud Engineer | AWS, Terraform &amp; Linux</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex justify-center border-b border-gray-200">
+            <button id="resume-tab" class="nav-tab active">Resume</button>
+            <button id="certificates-tab" class="nav-tab">Certificates</button>
+            <button id="project-tab" class="nav-tab">Governance Audit Project</button>
+            <button id="fleet-tab" class="nav-tab">FleetPulse</button>
+            <button id="runner-tab" class="nav-tab">CloudOps Runner</button>
+        </nav>
+
+        <!-- Page Content -->
+        <main>
+            <!-- Resume Page -->
+            <div id="resume-page" class="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+                <!-- Left Column -->
+                <div class="md:col-span-1">
+                    <!-- Contact Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Contact</h2>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-center">
+                                <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.04 11.04 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <span>096-943-9892 (Pai)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <span>Herren_Karsemsak@outlook.com</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path></svg>
+                                <a href="https://www.linkedin.com/in/herren-karsemsak" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
+                                    Linkedin: Herren Karsemsak
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- About Me Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">About Me</h2>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Cloud Engineer with about 11 months of hands-on experience building and operating AWS infrastructure (EC2, VPC, Security Groups, S3, CloudWatch) with Terraform and GitHub Actions CI/CD. Troubleshoots Linux and networking issues, applies least-privilege access, and sets up monitoring and alerting. Reviews every Terraform plan before apply, including when AI tools draft the code. Builds practical AI-agent automation for cloud and DevOps workflows with Claude, the Anthropic API, and Claude Code, with human-in-the-loop review. Azure Fundamentals certified. English-proficient for technical documentation (TOEIC 925/990).
+                        </p>
+                    </section>
+
+                    <!-- Skills Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Skills</h2>
+                        <div class="text-sm text-gray-700">
+                            <p class="skill-category">Cloud &amp; IaC</p>
+                            <p class="mt-1">AWS (EC2, VPC, Security Groups, NACLs, S3, CloudFront, Lambda, IAM, Route 53, CloudWatch, SSM, EventBridge, SNS); Terraform (S3 remote backend, state locking); Azure Fundamentals (certified)</p>
+                            <p class="skill-category">CI/CD &amp; Monitoring</p>
+                            <p class="mt-1">GitHub Actions (CI/CD pipelines, OIDC authentication, deployment automation); Git; CloudWatch alarms and SNS alerting</p>
+                            <p class="skill-category">Networking &amp; Security</p>
+                            <p class="mt-1">VPC route tables, NACLs, Security Groups (least privilege), IAM, SSM Session Manager, troubleshooting SSH and VPN connectivity</p>
+                            <p class="skill-category">Linux &amp; Scripting</p>
+                            <p class="mt-1">Ubuntu, Debian, Amazon Linux; Bash, Python (boto3), AWS CLI, SQL</p>
+                            <p class="skill-category">Containers</p>
+                            <p class="mt-1">Docker &amp; Kubernetes (fundamentals; TestDome skill test top 10%)</p>
+                            <p class="skill-category">Databases &amp; Cache</p>
+                            <p class="mt-1">DynamoDB, Amazon RDS (PostgreSQL/MySQL basics), ElastiCache (Valkey 8.0, Redis basics)</p>
+                            <p class="skill-category">AI &amp; Automation</p>
+                            <p class="mt-1">AI agents with Claude, Anthropic API, and Claude Code; custom Skills (SKILL.md), tool calling, Python and API integration; prompt and context engineering; token optimization (prompt caching, batching, model and effort selection); output validation, guardrails, human-in-the-loop review</p>
+                            <p class="skill-category">Languages</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>Thai (Native)</li>
+                                <li>English: TOEIC 925/990</li>
+                                <li>Japanese (Basic)</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Education Section -->
+                    <section>
+                        <h2 class="section-title">Education</h2>
+                        <div class="text-sm">
+                            <p class="font-semibold text-gray-800">Panyapiwat Institute of Management (PIM)</p>
+                            <p class="text-gray-600">B.Eng. in Robotics and Automation Engineering</p>
+                            <p class="text-gray-600">Full scholarship &bull; GPAX 3.14</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column -->
+                <div class="md:col-span-2">
+                    <!-- Work Experience Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Work Experience</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="job-title">Cloud Engineer</p>
+                                <p class="job-company">Onelink Technology Co., Ltd. (Bangkok, Thailand)</p>
+                                <p class="job-date">Jan 2026 - Present</p>
+                                <ul class="job-description">
+                                    <li><strong>Terraform &amp; AWS provisioning:</strong> Provision EC2, VPC subnets, route tables, and Security Groups with Terraform across multiple environments. Review every Terraform plan before apply and check Security Group inbound rules for least privilege. Use AI assistants to draft HCL, then review and test manually.</li>
+                                    <li><strong>CI/CD &amp; drift detection:</strong> Built Terraform drift-detection, reconcile, and rollback workflows on GitHub Actions using OIDC authentication (no stored AWS keys) and an S3 remote backend with state locking. Detected drift opens a ClickUp task automatically, and rollback aborts if it would destroy more than 5 resources.</li>
+                                    <li><strong>Cost optimization:</strong> Proposed AWS cost reductions of about $2,650/month (about $31,800/year) by auditing spend and removing idle and orphaned resources (stopped EC2, unattached EBS) with AWS CLI, Python (boto3), and Bash.</li>
+                                    <li><strong>Linux &amp; networking troubleshooting:</strong> Configure Linux EC2 instances via CLI. Diagnosed SSH timeouts, VPN routing, and connectivity issues by checking VPC route tables, NACLs, and Security Groups.</li>
+                                    <li><strong>Monitoring &amp; alerting:</strong> Set up CloudWatch alarms for EC2 health, CPU, and disk usage so the team is alerted before capacity limits are reached.</li>
+                                    <li><strong>Secure access:</strong> Use SSM Session Manager to inspect logs and run maintenance without opening inbound SSH (port 22), following least-privilege IAM and Security Group practices.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">Automation Engineer</p>
+                                <p class="job-company">Delta Electronics (Thailand) PCL. (Samut Prakan, Thailand)</p>
+                                <p class="job-date">Jul 2025 - Oct 2025</p>
+                                <ul class="job-description">
+                                    <li>Maintained automated production machinery and diagnosed control-system faults to reduce line stoppages.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Internship Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Internships</h2>
+                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                            <li><strong>Technology Instrument Co., Ltd.</strong> &mdash; built a Java/SQL automation tool</li>
+                            <li><strong>Taiyo Co., Ltd., Japan</strong> &mdash; machine control debugging</li>
+                            <li><strong>NECTEC NSTDA</strong> &mdash; Linux-based IoT monitoring on Jetson Nano</li>
+                        </ul>
+                    </section>
+
+                    <!-- Certifications Section -->
+                    <section class="mb-6">
+                        <h2 class="section-title">Certifications &amp; Learning</h2>
+                        <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                            <li>AWS Certified Cloud Practitioner (2024)</li>
+                            <li>Microsoft Certified: Azure Fundamentals (2025)</li>
+                            <li>KBTG Cyber Security Classnest (2025)</li>
+                            <li>HackerRank SQL (Advanced) (2025)</li>
+                            <li>TestDome Docker &amp; Kubernetes skill tests, top 10% (2025)</li>
+                            <li>CS50 (2026)</li>
+                            <li>Claude Code 101 (2026)</li>
+                            <li>In progress: AWS Solutions Architect Associate, Cantrill course (2026)</li>
+                        </ul>
+                    </section>
+
+                    <!-- Projects Section -->
+                    <section>
+                        <h2 class="section-title">Hands-on Cloud Projects</h2>
+                        <div class="space-y-4 text-sm text-gray-700">
+                            <div>
+                                <p class="job-title">Cloud Resume Challenge (S3, CloudFront)</p>
+                                <p><a href="{{CF_URL}}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{{CF_URL}}</a></p>
+                                <ul class="job-description">
+                                    <li>Hosted this resume on a private S3 bucket behind CloudFront over HTTPS using Origin Access Control. Infrastructure is defined in Terraform.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">AWS Governance Audit (Security + Cost)</p>
+                                <p><a href="https://github.com/PainWorry/AWS-Governance-Audit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/AWS-Governance-Audit</a></p>
+                                <ul class="job-description">
+                                    <li>Designing a read-only AWS audit with security and cost lanes: IAM, exposure (Access Analyzer, S3, Security Groups) and idle-resource checks, run through a per-account read-only role with temporary credentials.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">FleetPulse: GPS telemetry on k3s with GitOps canary delivery</p>
+                                <p><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/fleetpulse</a></p>
+                                <ul class="job-description">
+                                    <li><strong>GPS telemetry and car fleet monitoring:</strong> Detects silent vehicles and sends Telegram alerts through Prometheus rules (VehicleSilent) and Alertmanager. Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
+                                    <li><strong>Automatic version rollback:</strong> Canary rollouts through Argo Rollouts. A release that breaches the p95 latency threshold (5 s) is aborted, the stable version keeps serving, and git revert restores stable.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="job-title">CloudOps Runner (WPF, .NET 8, PowerShell)</p>
+                                <p><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">github.com/PainWorry/CloudOpsRunner</a></p>
+                                <ul class="job-description">
+                                    <li>Built a Windows app that runs PowerShell AWS scripts from forms defined in plugin.json, with a credential check and a typed RUN gate before any real action.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Reactions: one per IP, hidden until REACT_URL is set -->
+                <section id="reactions" class="md:col-span-3 hidden">
+                    <div class="border-t border-gray-200 pt-6 text-center">
+                        <p class="text-sm text-gray-500 mb-3" id="react-msg">Did you like this resume? Leave a reaction.</p>
+                        <div class="flex flex-wrap justify-center gap-2" id="react-bar"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Certificates Page -->
+            <div id="certificates-page" class="p-8 hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Certificate 1: AWS -->
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <img src="https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" alt="AWS Certified Cloud Practitioner Badge" class="cert-image">
+                        </div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">AWS Certified Cloud Practitioner</h3>
+                            <p class="cert-issuer">Issued by Amazon Web Services</p>
+                            <a href="https://www.credly.com/badges/31e868e9-e7bb-4ce4-a8e9-e5c4f4f47298/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-link">
+                                View Credential &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2: Microsoft -->
+                    <div class="cert-card">
+                        <div class="cert-image-container">
+                            <img src="https://learn.microsoft.com/en-us/media/learn/certification/badges/microsoft-certified-fundamentals-badge.svg" alt="Microsoft Certified Azure Fundamentals Badge" class="cert-image">
+                        </div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">Microsoft Certified: Azure Fundamentals</h3>
+                            <p class="cert-issuer">Issued by Microsoft</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 3: KBTG -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color: #ffffff;">
+                            <img src="https://kbtgkampus.tech/logo512.png" alt="KBTG Kampus Logo" class="cert-image h-32 w-32">
+                        </div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">KBTG Cyber Security Classnest</h3>
+                            <p class="cert-issuer">Issued by KBTG</p>
+                            <a href="https://drive.google.com/file/d/14EIBM_NhVV4caCgEuz6GxH4En5aiFsgH/view" target="_blank" rel="noopener noreferrer" class="cert-link">
+                                View Certificate &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    
+
+                    <!-- Certificate: CS50 -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#a41034"><span style="font-size:3rem;font-weight:800;color:#fff;letter-spacing:.05em">CS50</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">CS50</h3>
+                            <p class="cert-issuer">Harvard &middot; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate: Claude Code 101 -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#d97757"><span style="font-size:2.2rem;font-weight:800;color:#fff">Claude Code 101</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">Claude Code 101</h3>
+                            <p class="cert-issuer">Anthropic &middot; 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Learning: AWS Solutions Architect (in progress) -->
+                    <div class="cert-card">
+                        <div class="cert-image-container" style="background-color:#232f3e"><span style="font-size:1.6rem;font-weight:700;color:#ff9900;text-align:center;line-height:1.3">AWS Solutions Architect<br>Associate</span></div>
+                        <div class="cert-text-container">
+                            <h3 class="cert-title">AWS Solutions Architect Associate</h3>
+                            <p class="cert-issuer">In progress (2026) &middot; Cantrill course</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Page: AWS Governance Audit (Security + Cost), dark -->
+            <div id="project-page" class="dk hidden">
+                <div class="dk-hero">
+                    <h2>AWS Governance Audit: Security + Cost</h2>
+                    <p>One read-only pipeline with two audit lanes. It scans only inside AWS, never modifies or deletes a resource, and needs no Git repository at run time.</p>
+                    <div class="dk-chips"><span>IAM</span><span>Access Analyzer</span><span>S3</span><span>Security Groups</span><span>KMS</span><span>CloudTrail</span><span>Cost Explorer</span><span>Multi-account</span><span>Multi-region</span></div>
+                </div>
+
+                <h3 class="dk-h">Workflow</h3>
+                <div class="dk-card dk-diagram">
+                    <pre id="audit-diagram" class="mermaid">
+flowchart TB
+  A(["Auditor<br/>SSO profile or role, --profile"]):::start --> G["<b>Read-only guard</b><br/>exact allow-list of ~30 read calls<br/>any other call blocked before it is sent"]:::sec
+  G --> B{"--role-arn?"}:::loop
+  B -->|no| B1["Own credentials<br/>one account"]:::sec
+  B -->|yes| B2["<b>STS AssumeRole</b> per account<br/>lazy, 1 h, optional ExternalId<br/>role: inline reads + Deny on data reads"]:::sec
+  B1 --> C{{"For each account<br/>global checks once in --home-region<br/>regional checks in --regions or --all-regions"}}:::loop
+  B2 --> C
+  subgraph SECL["Security lane"]
+    direction TB
+    S1["<b>IAM</b> · global<br/>root key, root MFA, root use<br/>user MFA, key age 90 d<br/>admin policies: *:* and NotAction"]:::check
+    S2["<b>S3 public</b> · global<br/>bucket policy and ACL<br/>effective Block Public Access"]:::check
+    S3["<b>CloudTrail</b> · global<br/>multi-region trail logging<br/>all management events, validation"]:::check
+    S4["<b>Network and keys</b> · per region<br/>Security Groups open to the internet<br/>Access Analyzer, KMS rotation"]:::check
+  end
+  subgraph COSTL["Cost lane"]
+    direction TB
+    K1["<b>Idle and orphaned</b> · per region<br/>stopped EC2 7 d+, unattached EBS<br/>idle Elastic IPs"]:::cost
+    K2["<b>Storage</b><br/>old snapshots 90 d+ · per region<br/>S3 without lifecycle · global"]:::cost
+    K3["<b>Spend trend</b> · only with --cost-explorer<br/>Cost Explorer month over month<br/>+20% and +1 USD"]:::cost
+  end
+  C --> SECL
+  C --> COSTL
+  S1 ~~~ S2
+  S2 ~~~ S3
+  S3 ~~~ S4
+  K1 ~~~ K2
+  K2 ~~~ K3
+  SECL --> E["<b>Finding record</b><br/>pillar, check, account, region, resource<br/>severity, $/month, evidence"]:::proc
+  COSTL --> E
+  SECL -.->|AccessDenied, throttling| X["<b>Errors</b><br/>logged per check or resource<br/>the scan goes on"]:::crit
+  COSTL -.-> X
+  E --> D["Dedupe<br/>global resources seen in many regions"]:::proc
+  D --> J[/"findings.json<br/>out/run_id/, git-ignored"/]:::out
+  X --> J
+  J --> R[/"<b>REPORT.md</b> · report/summarize.py<br/>counts and $/month, incomplete-scan marker<br/>top 5 actions, Security, Cost, could not run"/]:::out
+  R --> H(["Human review and ticket<br/>the audit never changes resources"]):::start
+  style SECL fill:#0b1224,stroke:#3b82f6,color:#93c5fd
+  style COSTL fill:#04140f,stroke:#10b981,color:#6ee7b7
+  classDef start fill:#1e1b4b,stroke:#818cf8,color:#e0e7ff,stroke-width:2px
+  classDef sec fill:#0c4a6e,stroke:#38bdf8,color:#e0f2fe,stroke-width:2px
+  classDef loop fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  classDef check fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:2px
+  classDef cost fill:#022c22,stroke:#34d399,color:#d1fae5,stroke-width:2px
+  classDef proc fill:#312e81,stroke:#a78bfa,color:#ede9fe,stroke-width:2px
+  classDef crit fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:2px
+  classDef out fill:#1e293b,stroke:#94a3b8,color:#f1f5f9,stroke-width:2px
+                    </pre>
+                </div>
+
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Security lane</h3>
+                        <ul>
+                            <li><b>IAM:</b> users, roles, policies, root activity, key age and last use, over-permissive policies, missing MFA.</li>
+                            <li><b>Exposure:</b> Access Analyzer, S3 Block Public Access, Security Groups open to <code>0.0.0.0/0</code>, KMS key policies.</li>
+                            <li><b>Logging:</b> CloudTrail enabled with log file validation.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Cost lane</h3>
+                        <ul>
+                            <li><b>Idle and orphaned:</b> stopped instances, unattached EBS volumes, idle Elastic IPs.</li>
+                            <li><b>Storage:</b> buckets with no lifecycle rules, old snapshots.</li>
+                            <li><b>Trend:</b> Cost Explorer month over month by service and region.</li>
+                            <li><b>Output:</b> estimated $/month per finding, recommendation only.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <h3 class="dk-h2">Design points</h3>
+                        <ul>
+                            <li><b>Least privilege:</b> the role can only read, so a write attempt fails by design.</li>
+                            <li><b>No long-lived keys:</b> temporary STS credentials per account.</li>
+                            <li><b>No secrets in output:</b> IDs and evidence only, never key values.</li>
+                            <li><b>Noise control:</b> accepted findings become exceptions with an owner and expiry.</li>
+                            <li><b>Limit:</b> point-in-time scan, not continuous monitoring.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Folder structure</h3>
+<pre class="dk-code">aws-governance-audit/
+├── README.md                 # purpose, scope, how to run
+├── docs/                     # architecture diagram, threat model, decisions
+├── roles/                    # read-only audit role (Terraform)
+├── checks/
+│   ├── security/
+│   │   ├── iam.py            # users, keys, MFA, policies, root activity
+│   │   ├── exposure.py       # S3 public, Security Groups, Access Analyzer
+│   │   └── logging.py        # CloudTrail, KMS
+│   └── cost/
+│       ├── idle.py           # stopped EC2, unattached EBS, idle EIPs
+│       ├── storage.py        # S3 lifecycle, snapshots
+│       └── trend.py          # Cost Explorer month over month
+├── runner/scan.py            # loops accounts x regions, assumes role
+├── report/summarize.py       # one report, two sections + template.md
+└── samples/                  # sanitized example output</pre>
+
+                <h3 class="dk-h">Report format</h3>
+                <div class="dk-card" style="padding:0;overflow-x:auto">
+                <table class="dk-table">
+                    <thead><tr><th>Pillar</th><th>Level</th><th>Example finding</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Security</td><td><span class="sev crit">Critical</span></td><td>Root access key exists; S3 bucket public; SSH open to the internet</td><td>Fix immediately</td></tr>
+                        <tr><td>Security</td><td><span class="sev high">High</span></td><td>IAM user without MFA; policy with <code>*:*</code>; CloudTrail off</td><td>Fix this week</td></tr>
+                        <tr><td>Security</td><td><span class="sev med">Medium</span></td><td>Access key older than 90 days; unused role</td><td>Plan a fix</td></tr>
+                        <tr><td>Cost</td><td><span class="sev low">$ / month</span></td><td>Unattached EBS volume; idle Elastic IP; bucket without lifecycle rule</td><td>Review, then remove</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p style="margin-top:.75rem;font-size:.75rem;color:#64748b">Each report opens with counts per severity and total estimated $/month, then the findings, then the top 5 actions.</p>
+            </div>
+
+            <!-- Project Page: FleetPulse (GPS telemetry on k3s, GitOps canary), dark -->
+            <div id="fleet-page" class="dk hidden">
+                <div class="dk-hero">
+                    <span class="dk-badge">k3s on AWS &middot; GitOps</span>
+                    <h2>FleetPulse</h2>
+                    <p>GPS telemetry on k3s with GitOps canary delivery. 50 simulated trucks send GPS positions. The platform shows them on a live map, alerts on Telegram and email when trucks go silent, and rolls back a bad release automatically.</p>
+                    <div class="dk-chips"><span>AWS</span><span>Terraform</span><span>k3s</span><span>Argo CD</span><span>Argo Rollouts</span><span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>Redpanda</span><span>Valkey</span><span>FastAPI</span><span>GitHub Actions</span></div>
+                    <p style="margin-top:1rem"><a href="https://github.com/PainWorry/fleetpulse" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:underline">github.com/PainWorry/fleetpulse</a></p>
+                </div>
+
+                <h3 class="dk-h">What it does</h3>
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <p class="dk-h2">Fleet monitoring and alerts</p>
+                        <ul>
+                            <li>Ingests GPS from 50 simulated trucks on k3s in AWS.</li>
+                            <li>Prometheus rule <code>VehicleSilent</code> fires when a truck sends nothing for more than 30 s.</li>
+                            <li>Alertmanager sends the alert to Telegram and email, with impact, next step, dashboard and runbook links.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Automatic rollback</p>
+                        <ul>
+                            <li>Canary rollouts through Argo Rollouts.</li>
+                            <li>A release that breaches the p95 latency threshold (5 s) is aborted.</li>
+                            <li>The stable version keeps serving, and <code>git revert</code> restores stable through Argo CD.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Delivery and security</p>
+                        <ul>
+                            <li>GitOps with Argo CD (app-of-apps), Helm and Kustomize.</li>
+                            <li>GitHub Actions with GitHub OIDC to AWS: no static keys.</li>
+                            <li>Trivy image scan; pytest, ruff and kubeconform checks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Live map</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/map.webp" alt="FleetPulse Leaflet map of Bangkok with 50 live trucks and 0 silent" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">Leaflet map: 50 live trucks, 0 silent, and the running release version.</p>
+                </div>
+
+                <h3 class="dk-h">Grafana: Fleet Health</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/grafana-fleet-health.png" alt="Grafana Fleet Health dashboard: active and silent vehicles, version per service, rollout phase, SLO error budget, points per second, latency p95" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">Active and silent vehicles, version per service, rollout phase, SLO error budget, points/s sent vs received vs processed, and E2E latency p95 for stable vs canary.</p>
+                </div>
+
+                <h3 class="dk-h">Telegram alerts</h3>
+                <div class="dk-grid">
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-vehicle-silent.png" alt="Telegram alert VehicleSilent listing 5 silent trucks" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">VehicleSilent: 5 trucks stopped sending GPS.</p>
+                    </div>
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-rollout-aborted.png" alt="Telegram alert RolloutAborted: new release stopped because it was too slow" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">RolloutAborted: the slow canary is stopped; the stable version keeps serving.</p>
+                    </div>
+                    <div class="dk-card" style="padding:.75rem">
+                        <img src="https://raw.githubusercontent.com/PainWorry/HerrenK_CloudResume/main/assets/fleetpulse/alert-rollout-resolved.png" alt="Telegram message RESOLVED RolloutAborted" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                        <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">RESOLVED: Alertmanager sends the all-clear.</p>
+                    </div>
+                </div>
+
+                <h3 class="dk-h">Tools</h3>
+                <div class="dk-card" style="padding:0;overflow-x:auto">
+                <table class="dk-table">
+                    <tbody>
+                        <tr><td><b>Cloud &amp; IaC</b></td><td>AWS (EC2, VPC, IAM, ECR, S3, SSM Session Manager, Budgets), Terraform</td></tr>
+                        <tr><td><b>Kubernetes</b></td><td>k3s, Helm, Kustomize, Argo CD (GitOps, app-of-apps), Argo Rollouts (canary)</td></tr>
+                        <tr><td><b>CI/CD &amp; security</b></td><td>GitHub Actions, GitHub OIDC to AWS (no static keys), Trivy, Docker</td></tr>
+                        <tr><td><b>Observability</b></td><td>Prometheus, Grafana, Alertmanager (Telegram + email), SLO burn-rate alerts</td></tr>
+                        <tr><td><b>Data &amp; apps</b></td><td>Python, FastAPI, Redpanda (Kafka API), Valkey (Redis), Leaflet</td></tr>
+                        <tr><td><b>Quality</b></td><td>pytest, ruff, kubeconform</td></tr>
+                        <tr><td><b>Automation</b></td><td>PowerShell operator scripts, Bash (EC2 user data)</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
+            <!-- Project Page: CloudOps Runner (WPF PowerShell plugin runner), dark -->
+            <div id="runner-page" class="dk hidden">
+                <div class="dk-hero">
+                    <h2>CloudOps Runner</h2>
+                    <p>A Windows desktop app that turns PowerShell scripts into point-and-click AWS operations tools. Each script gets a form from a <code>plugin.json</code> manifest. The app runs it, streams the output, and answers its prompts, so teammates can run audits and checks without typing long command lines.</p>
+                    <div class="dk-chips"><span>WPF</span><span>.NET 8</span><span>C#</span><span>PowerShell</span><span>AWS CLI</span><span>SSM</span><span>Cost Explorer</span><span>plugin.json</span></div>
+                    <p style="margin-top:1rem"><a href="https://github.com/PainWorry/CloudOpsRunner" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:underline">github.com/PainWorry/CloudOpsRunner</a></p>
+                </div>
+
+                <h3 class="dk-h">Screenshot</h3>
+                <div class="dk-card" style="padding:.75rem">
+                    <img src="https://raw.githubusercontent.com/PainWorry/CloudOpsRunner/main/docs/screenshot.png" alt="CloudOps Runner running the EC2 Disk Check in Inline mode, dark theme" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+                    <p style="margin-top:.5rem;font-size:.75rem;color:#64748b">EC2 Disk Check in Inline mode: the script explains what it will do, shows the AWS account and the MODE, then waits for an answer. Account ID and ARN are placeholders.</p>
+                </div>
+
+                <h3 class="dk-h">What it does</h3>
+                <div class="dk-grid">
+                    <div class="dk-card">
+                        <p class="dk-h2">Plugin manifests</p>
+                        <ul>
+                            <li>One <code>plugin.json</code> per script: text, dropdown and checkbox fields.</li>
+                            <li>Blank fields are not passed, so the script's own defaults and prompts still work.</li>
+                            <li>The big <b>+</b> button adds any <code>.ps1</code> as a new plugin.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Two run modes</p>
+                        <ul>
+                            <li><b>Inline:</b> output streams into the app; answers go to <code>Read-Host</code> prompts.</li>
+                            <li><b>Console:</b> the script runs in its own PowerShell window and reports its real exit code.</li>
+                            <li><b>Stop</b> kills the script and its whole process tree.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Safety gate</p>
+                        <ul>
+                            <li>Checks the AWS CLI and credentials before anything runs.</li>
+                            <li>Shows the account, the target and the MODE: <b>DRY</b>, <b>READ-ONLY</b> or <b>REAL</b>.</li>
+                            <li>A real run (email, CodeBuild job) needs <code>RUN</code> typed; Enter alone cancels.</li>
+                            <li>Input stays locked until the script prints, so no answer goes in early.</li>
+                        </ul>
+                    </div>
+                    <div class="dk-card">
+                        <p class="dk-h2">Built-in AWS scripts</p>
+                        <ul>
+                            <li>Change, cost and security audits (manual triggers for Lambda and CodeBuild).</li>
+                            <li>EC2 + EBS cost check from Cost Explorer.</li>
+                            <li>EC2 disk check (<code>df -h</code>, <code>lsblk</code>) through SSM Run Command.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+     <!-- Footer for View Count -->
+    <footer class="text-center p-6 bg-gray-50">
+        <p class="text-sm text-gray-500">
+            Page Views: <span id="viewCount" class="font-semibold">Loading...</span>
+        </p>
+    </footer>
+
+    <!-- View Count Script -->
+    <script>
+        // *** IMPORTANT ***
+        // PASTE YOUR NEW LAMBDA URL (from Terraform output) HERE
+        const functionUrl = "{{COUNTER_URL}}";
+      
+        async function fetchViewCount() {
+          if (!functionUrl || functionUrl.startsWith("{{")) { document.querySelector("footer").style.display = "none"; return; }
+          try {
+            // 1. Call the API
+            const response = await fetch(functionUrl);
+            // 2. Get the JSON data from the response
+            const data = await response.json();
+            // 3. Find the element with id="viewCount" and update its text
+            document.getElementById("viewCount").innerText = data.views;
+          } catch (error) {
+            // If anything fails, log it and show "Error"
+            console.log(error)
+            console.error("Error fetching view count:", error);
+            document.getElementById("viewCount").innerText = "Error";
+          }
+        }
+      
+        // Run view count fetch
+        fetchViewCount();
+    </script>
+
+    <!-- Reactions Script: 1 IP = 1 reaction, enforced by the Lambda -->
+    <script>
+        const reactUrl = "{{REACT_URL}}";
+        const REACTIONS = [["like","👍"],["love","❤️"],["haha","😆"],["wow","😮"],["sad","😢"],["angry","😡"]];
+
+        function renderReactions(state) {
+            const bar = document.getElementById("react-bar");
+            bar.replaceChildren();
+            for (const [key, emoji] of REACTIONS) {
+                const btn = document.createElement("button");
+                const picked = state.mine === key;
+                btn.className = "px-3 py-1 rounded-full border text-lg transition " +
+                    (picked ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:bg-gray-50");
+                btn.title = picked ? "Click again to remove" : key;
+                const n = document.createElement("span");
+                n.className = "text-sm text-gray-600 ml-1";
+                n.textContent = state.counts[key] ?? 0;   // textContent: no HTML injection
+                btn.append(emoji, n);
+                btn.addEventListener("click", () => sendReaction(key));
+                bar.append(btn);
+            }
+            document.getElementById("react-msg").textContent = state.mine
+                ? "Thanks for your reaction! Click it again to remove it."
+                : "Did you like this resume? Leave a reaction.";
+        }
+
+        let reacting = false;   // ignore double clicks while a request runs
+        async function sendReaction(key) {
+            if (reacting) return;
+            reacting = true;
+            try {
+                const r = await fetch(reactUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: key }) });
+                const data = await r.json();
+                if (data.counts) renderReactions(data);
+            } catch (e) { console.error("Reaction failed:", e); }
+            finally { reacting = false; }
+        }
+
+        async function loadReactions() {
+            if (!reactUrl || reactUrl.startsWith("{{")) return;   // backend not set up: keep hidden
+            try {
+                const data = await (await fetch(reactUrl)).json();
+                if (!data.counts) return;
+                renderReactions(data);
+                document.getElementById("reactions").classList.remove("hidden");
+            } catch (e) { console.error("Reactions unavailable:", e); }
+        }
+        loadReactions();
+    </script>
+
+    <!-- Mermaid (dark theme), rendered when the project tab is first opened -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: false, theme: 'base', securityLevel: 'loose',
+            flowchart: { curve: 'basis', htmlLabels: true, padding: 14, nodeSpacing: 36, rankSpacing: 46 },
+            themeVariables: { darkMode: true, background: '#0f172a', fontFamily: 'Inter, sans-serif', fontSize: '14px',
+                primaryColor: '#16213e', primaryTextColor: '#e2e8f0', primaryBorderColor: '#3b82f6',
+                lineColor: '#64748b', clusterBkg: '#0b1224', clusterBorder: '#334155', edgeLabelBackground: '#0f172a' }
+        });
+        let done = false;
+        window.renderAuditDiagram = async () => {
+            if (done) return; done = true;
+            try { await mermaid.run({ nodes: [document.getElementById('audit-diagram')] }); }
+            catch (e) { done = false; console.error('Mermaid render failed', e); }
+        };
+    </script>
+
+    <!-- Page Navigation Script -->
+    <script>
+        // Get references to the tabs and pages
+        const tabs = {
+            'resume-tab': 'resume-page',
+            'certificates-tab': 'certificates-page',
+            'project-tab': 'project-page',
+            'fleet-tab': 'fleet-page',
+            'runner-tab': 'runner-page'
+        };
+
+        function showPage(activeTabId) {
+            for (const [tabId, pageId] of Object.entries(tabs)) {
+                const on = tabId === activeTabId;
+                document.getElementById(pageId).classList.toggle('hidden', !on);
+                document.getElementById(tabId).classList.toggle('active', on);
+            }
+            if (activeTabId === 'project-tab' && window.renderAuditDiagram) window.renderAuditDiagram();
+        }
+
+        // Add click event listeners
+        for (const tabId of Object.keys(tabs)) {
+            document.getElementById(tabId).addEventListener('click', () => showPage(tabId));
+        }
+    </script>
+</body>
+</html>

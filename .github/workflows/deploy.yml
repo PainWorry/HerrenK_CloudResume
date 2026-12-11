@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - old.html
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
@@ -36,16 +37,17 @@ jobs:
         run: |
           mkdir -p dist
           sed -e "s|{{CF_URL}}|${CF_URL}|g" -e "s|{{COUNTER_URL}}|${COUNTER_URL}|g" -e "s|{{REACT_URL}}|${REACT_URL}|g" index.html > dist/index.html
+          sed -e "s|{{CF_URL}}|${CF_URL}|g" -e "s|{{COUNTER_URL}}|${COUNTER_URL}|g" -e "s|{{REACT_URL}}|${REACT_URL}|g" old.html > dist/old.html
           if grep -q -E '\{\{(CF_URL|COUNTER_URL|REACT_URL)\}\}' dist/index.html; then
             echo "::error::unreplaced placeholder; check repository variables"; exit 1
           fi
 
       - name: Upload to S3
         run: >
-          aws s3 cp dist/index.html "s3://${{ vars.BUCKET }}/index.html"
+          aws s3 cp dist/ "s3://${{ vars.BUCKET }}/" --recursive --exclude "*" --include "index.html" --include "old.html"
           --content-type "text/html; charset=utf-8"
 
       - name: Invalidate CloudFront cache
         run: >
           aws cloudfront create-invalidation
-          --distribution-id "${{ vars.DISTRIBUTION_ID }}" --paths /index.html
+          --distribution-id "${{ vars.DISTRIBUTION_ID }}" --paths /index.html /old.html
